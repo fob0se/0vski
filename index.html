@@ -1130,7 +1130,6 @@
         <div class="nav-controls">
             <button class="ctrl-btn" onclick="playSfx('click'); cycleTheme()">🩸 Kırmızı Tonu</button>
             <button class="ctrl-btn" onclick="playSfx('click'); cycleBgMode()">🌌 Arka Plan (7 Mod)</button>
-            <button class="ctrl-btn" onclick="playSfx('click'); triggerShockwave()">💥 Şok Dalgası</button>
             <button class="ctrl-btn" id="sfx-btn" onclick="toggleSfx()">🔊 Arayüz Sesi: Açık</button>
             <div class="ctrl-btn" id="ping-pill">⚡ 16ms</div>
             <div class="ctrl-btn" id="weather-pill">🌡️ İstanbul --°C</div>
@@ -1178,6 +1177,7 @@
         <!-- Görünüm Değiştirici -->
         <div class="view-switcher">
             <button class="view-tab active" id="tab-squad" onclick="playSfx('tab'); switchView('squad')">👥 Kadro (8)</button>
+            <button class="view-tab" id="tab-spotify" onclick="playSfx('tab'); switchView('spotify')">🎧 Ortak Spotify</button>
             <button class="view-tab" id="tab-board" onclick="playSfx('tab'); switchView('board')">📌 Duyuru Duvarı</button>
             <button class="view-tab" id="tab-feed" onclick="playSfx('tab'); switchView('feed')">📡 Canlı Akış</button>
             <button class="view-tab" id="tab-terminal" onclick="playSfx('tab'); switchView('terminal')">💻 Terminal</button>
@@ -1204,6 +1204,22 @@
 
             <section class="members-grid" id="members-grid"></section>
         </div>
+
+        <!-- Ortak Spotify Çalma Listesi -->
+        <section class="panel-box" id="view-spotify">
+            <div class="panel-title">
+                <span>🎧 SOKSUNLAR A.Ş. ORTAK SPOTIFY ÇALMA LİSTESİ</span>
+                <span style="font-size:0.72rem; color:var(--text-sub);">İstediğiniz Spotify Playlist / Şarkı / Albüm linkini yapıştırıp değiştirebilirsiniz</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+                <input type="text" class="custom-input" id="spotify-playlist-url" placeholder="https://open.spotify.com/playlist/... linkini yapıştır..." style="flex:1; min-width:240px;">
+                <button class="ctrl-btn" style="background:var(--spotify); border-color:#1ed760; color:#041309; font-weight:800;" onclick="updateSpotifyEmbed()">🎵 Listeyi Yükle</button>
+                <button class="ctrl-btn" onclick="resetSpotifyEmbed()">↺ Varsayılan Liste</button>
+            </div>
+            <div id="spotify-embed-container" style="border-radius:16px; overflow:hidden; border:1px solid rgba(29, 185, 84, 0.35); box-shadow:0 15px 40px rgba(0,0,0,0.8);">
+                <iframe id="spotify-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0" width="100%" height="380" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </section>
 
         <!-- 2. Şifreli Canlı Mesaj Panosu / Duyuru Duvarı -->
         <section class="panel-box" id="view-board">
@@ -1232,7 +1248,7 @@
         <section class="terminal-box" id="view-terminal">
             <div class="term-header">
                 <span>SOKSUNLAR_AS // SYSTEM SHELL v7.0</span>
-                <span>Komutlar: help, kadro, aktif, spotify, radyo, duyuru, ping, tema, arkaplan, sok, clear</span>
+                <span>Komutlar: help, kadro, aktif, spotify, radyo, duyuru, ping, tema, arkaplan, clear</span>
             </div>
             <div class="term-output" id="term-output">SOKSUNLAR A.Ş. Komuta Terminaline Hoş Geldiniz.
 Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
@@ -1876,15 +1892,45 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         }
         animateBg();
 
+        // Ortak Spotify Playlist Yönetimi
+        const DEFAULT_SPOTIFY_EMBED = "https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0";
+        function loadSavedSpotify() {
+            const saved = localStorage.getItem("soksunlar_spotify_embed");
+            if (saved) {
+                const iframe = document.getElementById("spotify-iframe");
+                if (iframe) iframe.src = saved;
+            }
+        }
+        function updateSpotifyEmbed() {
+            playSfx("tab");
+            const raw = document.getElementById("spotify-playlist-url").value.trim();
+            if (!raw) return showToast("Lütfen bir Spotify bağlantısı yapıştırın.");
+            const match = raw.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist)\/([a-zA-Z0-9]+)/);
+            if (!match) return showToast("❌ Geçerli bir Spotify linki girin!");
+            const embedUrl = `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
+            document.getElementById("spotify-iframe").src = embedUrl;
+            localStorage.setItem("soksunlar_spotify_embed", embedUrl);
+            document.getElementById("spotify-playlist-url").value = "";
+            pushLog("🎧 Ortak Spotify çalma listesi güncellendi.");
+            showToast("Ortak Spotify listesi güncellendi!");
+        }
+        function resetSpotifyEmbed() {
+            playSfx("click");
+            document.getElementById("spotify-iframe").src = DEFAULT_SPOTIFY_EMBED;
+            localStorage.removeItem("soksunlar_spotify_embed");
+            showToast("Varsayılan Spotify listesine dönüldü.");
+        }
+
         // Sekme Değiştirme
         function switchView(view) {
-            const views = ["squad", "board", "feed", "terminal"];
+            const views = ["squad", "spotify", "board", "feed", "terminal"];
             views.forEach(v => {
                 const tab = document.getElementById("tab-" + v);
                 if (tab) tab.classList.toggle("active", v === view);
             });
 
             document.getElementById("view-squad").style.display = view === "squad" ? "block" : "none";
+            document.getElementById("view-spotify").classList.toggle("active", view === "spotify");
             document.getElementById("view-board").classList.toggle("active", view === "board");
             document.getElementById("view-feed").classList.toggle("active", view === "feed");
             document.getElementById("view-terminal").classList.toggle("active", view === "terminal");
@@ -1924,7 +1970,8 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             announcements.unshift({ author: author.toUpperCase(), time, text });
             localStorage.setItem("soksunlar_board", JSON.stringify(announcements));
             document.getElementById("board-msg").value = "";
-            renderBoard();
+            loadSavedSpotify();
+        renderBoard();
             pushLog(`📌 ${author.toUpperCase()} yeni bir duyuru yayınladı.`);
             showToast("Duyuru panoya sabitlendi!");
         }
@@ -1934,7 +1981,8 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             if (pass !== BOARD_PASS) return showToast("❌ Yetkisiz işlem!");
             announcements.splice(idx, 1);
             localStorage.setItem("soksunlar_board", JSON.stringify(announcements));
-            renderBoard();
+            loadSavedSpotify();
+        renderBoard();
             showToast("Duyuru silindi.");
         }
 
@@ -2361,6 +2409,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             ws.onclose = () => setTimeout(connectLanyard, 3000);
         }
 
+        loadSavedSpotify();
         renderBoard();
         renderFeed();
         renderGrid();
