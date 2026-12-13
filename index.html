@@ -9,17 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #030508;
-            --bg-panel: rgba(8, 13, 22, 0.78);
-            --card-bg: rgba(9, 15, 26, 0.76);
-            --card-border: rgba(56, 189, 248, 0.16);
+            --bg-dark: #050203;
+            --bg-panel: rgba(18, 6, 9, 0.82);
+            --card-bg: rgba(16, 6, 8, 0.80);
+            --card-border: rgba(239, 68, 68, 0.24);
             --text-main: #f1f5f9;
-            --text-muted: #7dd3fc;
+            --text-muted: #fca5a5;
             --text-sub: #94a3b8;
-            --accent: #0ea5e9;
-            --accent-2: #38bdf8;
-            --accent-deep: #0284c7;
-            --accent-glow: rgba(14, 165, 233, 0.35);
+            --accent: #dc2626;
+            --accent-2: #f87171;
+            --accent-deep: #991b1b;
+            --accent-glow: rgba(220, 38, 38, 0.45);
             --spotify: #1db954;
             --online: #22c55e;
             --idle: #eab308;
@@ -27,25 +27,25 @@
             --offline: #475569;
         }
 
-        [data-theme="ice"] {
-            --accent: #38bdf8;
-            --accent-2: #bae6fd;
-            --accent-deep: #0ea5e9;
-            --accent-glow: rgba(56, 189, 248, 0.42);
+        [data-theme="blood"] {
+            --accent: #991b1b;
+            --accent-2: #ef4444;
+            --accent-deep: #7f1d1d;
+            --accent-glow: rgba(153, 27, 27, 0.5);
         }
 
-        [data-theme="cobalt"] {
-            --accent: #2563eb;
-            --accent-2: #60a5fa;
-            --accent-deep: #1d4ed8;
-            --accent-glow: rgba(37, 99, 235, 0.45);
+        [data-theme="neonred"] {
+            --accent: #ff1e42;
+            --accent-2: #ff6b81;
+            --accent-deep: #be123c;
+            --accent-glow: rgba(255, 30, 66, 0.5);
         }
 
-        [data-theme="abyss"] {
-            --accent: #06b6d4;
-            --accent-2: #22d3ee;
-            --accent-deep: #0891b2;
-            --accent-glow: rgba(6, 182, 212, 0.42);
+        [data-theme="ember"] {
+            --accent: #e11d48;
+            --accent-2: #fb7185;
+            --accent-deep: #9f1239;
+            --accent-glow: rgba(225, 29, 72, 0.48);
         }
 
         * {
@@ -63,7 +63,6 @@
             position: relative;
         }
 
-        /* Özel Mavi Siber İmleç Halkası */
         #cursor-ring {
             position: fixed;
             width: 34px;
@@ -96,7 +95,7 @@
                 to bottom,
                 transparent 0px,
                 transparent 3px,
-                rgba(14, 165, 233, 0.025) 4px
+                rgba(220, 38, 38, 0.025) 4px
             );
             z-index: 1;
             pointer-events: none;
@@ -105,7 +104,7 @@
         .vignette {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 50% 15%, transparent 10%, rgba(3, 5, 8, 0.92) 100%);
+            background: radial-gradient(circle at 50% 15%, transparent 10%, rgba(5, 2, 3, 0.92) 100%);
             z-index: 2;
             pointer-events: none;
         }
@@ -114,7 +113,7 @@
         #enter-screen {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, #071120 0%, #030508 100%);
+            background: radial-gradient(circle at center, #1a0408 0%, #050203 100%);
             z-index: 200;
             display: flex;
             flex-direction: column;
@@ -135,12 +134,12 @@
             font-size: clamp(2.4rem, 6.5vw, 4.4rem);
             font-weight: 900;
             letter-spacing: 0.14em;
-            background: linear-gradient(135deg, #050a14 0%, #0369a1 40%, #38bdf8 75%, #020617 100%);
+            background: linear-gradient(135deg, #090203 0%, #991b1b 38%, #ef4444 72%, #050203 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            -webkit-text-stroke: 1px rgba(56, 189, 248, 0.45);
+            -webkit-text-stroke: 1px rgba(248, 113, 113, 0.45);
             text-transform: uppercase;
-            filter: drop-shadow(0 0 28px rgba(14, 165, 233, 0.4));
+            filter: drop-shadow(0 0 28px rgba(220, 38, 38, 0.45));
             user-select: none;
         }
 
@@ -150,13 +149,13 @@
             letter-spacing: 0.22em;
             color: var(--text-sub);
             text-transform: uppercase;
-            animation: pulseBlue 1.8s infinite ease-in-out;
+            animation: pulseRed 1.8s infinite ease-in-out;
             user-select: none;
         }
 
-        @keyframes pulseBlue {
+        @keyframes pulseRed {
             0%, 100% { opacity: 0.45; }
-            50% { opacity: 1; color: #e0f2fe; text-shadow: 0 0 18px var(--accent); }
+            50% { opacity: 1; color: #fee2e2; text-shadow: 0 0 18px var(--accent); }
         }
 
         /* Üst Komuta Çubuğu */
@@ -170,9 +169,9 @@
             align-items: center;
             gap: 12px;
             padding: 14px 28px;
-            background: rgba(3, 5, 8, 0.85);
+            background: rgba(5, 2, 3, 0.88);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+            border-bottom: 1px solid rgba(248, 113, 113, 0.16);
         }
 
         .nav-left {
@@ -205,9 +204,9 @@
             font-weight: 700;
             padding: 3px 9px;
             border-radius: 6px;
-            background: rgba(14, 165, 233, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            color: #bae6fd;
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid rgba(248, 113, 113, 0.42);
+            color: #fecaca;
         }
 
         .nav-controls {
@@ -218,9 +217,9 @@
         }
 
         .ctrl-btn {
-            background: rgba(14, 165, 233, 0.06);
-            border: 1px solid rgba(56, 189, 248, 0.18);
-            color: #e0f2fe;
+            background: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            color: #fee2e2;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
             padding: 7px 12px;
@@ -234,22 +233,22 @@
 
         .ctrl-btn:hover {
             border-color: var(--accent-2);
-            background: rgba(14, 165, 233, 0.18);
-            box-shadow: 0 0 15px rgba(14, 165, 233, 0.25);
+            background: rgba(220, 38, 38, 0.22);
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
             transform: translateY(-1px);
         }
 
-        /* Canlı Haber / Durum Akış Şeridi */
+        /* Canlı Akış Bandı */
         .ticker-wrap {
             position: relative;
             z-index: 20;
-            background: rgba(8, 15, 28, 0.88);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+            background: rgba(18, 5, 8, 0.9);
+            border-bottom: 1px solid rgba(248, 113, 113, 0.14);
             padding: 7px 0;
             overflow: hidden;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.74rem;
-            color: #7dd3fc;
+            color: #fca5a5;
         }
 
         .ticker-content {
@@ -264,19 +263,18 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* Ana İçerik */
         .main-wrapper {
             position: relative;
             z-index: 10;
-            max-width: 1340px;
+            max-width: 1360px;
             margin: 0 auto;
-            padding: 44px 24px 80px 24px;
+            padding: 36px 24px 120px 24px;
         }
 
-        /* Hero Bölümü — Siyah-Mavi Başlık */
+        /* Hero */
         .hero {
             text-align: center;
-            margin-bottom: 36px;
+            margin-bottom: 30px;
         }
 
         .hero-title {
@@ -287,22 +285,21 @@
             letter-spacing: 0.08em;
             line-height: 1.05;
             text-transform: uppercase;
-            background: linear-gradient(135deg, #040812 0%, #0369a1 38%, #38bdf8 72%, #020617 100%);
+            background: linear-gradient(135deg, #090203 0%, #991b1b 38%, #ef4444 72%, #050203 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            -webkit-text-stroke: 1.2px rgba(56, 189, 248, 0.55);
-            filter: drop-shadow(0 0 28px rgba(14, 165, 233, 0.45));
-            margin-bottom: 22px;
+            -webkit-text-stroke: 1.2px rgba(248, 113, 113, 0.55);
+            filter: drop-shadow(0 0 28px rgba(220, 38, 38, 0.45));
+            margin-bottom: 18px;
         }
 
-        /* Canlı Ses Dalga Spektrumu */
         .visualizer-bar {
             display: flex;
             align-items: flex-end;
             justify-content: center;
             gap: 4px;
-            height: 30px;
-            margin: 0 auto 28px auto;
+            height: 28px;
+            margin: 0 auto 24px auto;
         }
 
         .v-bar {
@@ -314,13 +311,13 @@
             box-shadow: 0 0 8px var(--accent-glow);
         }
 
-        /* Ekip İstatistik Barı */
+        /* İstatistik Barı */
         .stats-bar {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 14px;
-            max-width: 940px;
-            margin: 0 auto 30px auto;
+            max-width: 960px;
+            margin: 0 auto 28px auto;
         }
 
         .stat-card {
@@ -375,23 +372,23 @@
         }
 
         .view-tab {
-            background: rgba(9, 15, 26, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: rgba(16, 6, 8, 0.85);
+            border: 1px solid rgba(248, 113, 113, 0.22);
             color: var(--text-sub);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 12px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .view-tab.active, .view-tab:hover {
-            background: rgba(14, 165, 233, 0.2);
+            background: rgba(220, 38, 38, 0.22);
             border-color: var(--accent-2);
             color: #fff;
-            box-shadow: 0 0 22px rgba(14, 165, 233, 0.28);
+            box-shadow: 0 0 22px rgba(220, 38, 38, 0.3);
         }
 
         /* Filtre & Arama Barı */
@@ -428,7 +425,7 @@
         }
 
         .filter-btn.active, .filter-btn:hover {
-            background: rgba(14, 165, 233, 0.14);
+            background: rgba(220, 38, 38, 0.16);
             border-color: var(--accent);
             color: #fff;
         }
@@ -440,41 +437,31 @@
             flex-wrap: wrap;
         }
 
-        .sort-select {
-            background: rgba(3, 7, 14, 0.8);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            color: #bae6fd;
+        .sort-select, .search-input, .custom-input {
+            background: rgba(12, 4, 6, 0.85);
+            border: 1px solid rgba(248, 113, 113, 0.24);
+            color: #fee2e2;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
             padding: 8px 12px;
             border-radius: 10px;
             outline: none;
-            cursor: pointer;
-        }
-
-        .search-input {
-            background: rgba(3, 7, 14, 0.75);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            color: #fff;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            padding: 8px 14px;
-            border-radius: 10px;
-            outline: none;
-            width: 230px;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .search-input:focus {
+        .search-input { width: 220px; }
+
+        .sort-select:focus, .search-input:focus, .custom-input:focus {
             border-color: var(--accent-2);
-            box-shadow: 0 0 14px rgba(14, 165, 233, 0.25);
+            box-shadow: 0 0 14px rgba(220, 38, 38, 0.25);
         }
 
-        /* Üye Kartları Izgarası */
+        /* 3D Eğimli Üye Kartları Izgarası */
         .members-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+            gap: 22px;
+            perspective: 1200px;
         }
 
         .member-card {
@@ -484,24 +471,25 @@
             overflow: hidden;
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
-            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85);
-            transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.9);
+            transition: transform 0.15s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
             display: flex;
             flex-direction: column;
             position: relative;
             transform-style: preserve-3d;
+            will-change: transform;
         }
 
         .member-card:hover {
             border-color: var(--accent-2);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.95), 0 0 34px -8px var(--accent-glow);
+            box-shadow: 0 28px 55px -12px rgba(0, 0, 0, 0.95), 0 0 36px -6px var(--accent-glow);
         }
 
         .card-banner {
-            height: 80px;
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.35) 0%, rgba(7, 16, 32, 0.96) 65%, rgba(2, 132, 199, 0.28) 100%);
+            height: 82px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.38) 0%, rgba(24, 6, 10, 0.96) 65%, rgba(153, 27, 27, 0.3) 100%);
             position: relative;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+            border-bottom: 1px solid rgba(248, 113, 113, 0.16);
         }
 
         .member-index {
@@ -511,11 +499,27 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.68rem;
             font-weight: 800;
-            color: #bae6fd;
-            background: rgba(3, 7, 14, 0.72);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: #fecaca;
+            background: rgba(12, 4, 6, 0.76);
+            border: 1px solid rgba(248, 113, 113, 0.28);
             padding: 3px 8px;
             border-radius: 6px;
+        }
+
+        .role-tag {
+            position: absolute;
+            bottom: 8px;
+            right: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #fff;
+            background: rgba(220, 38, 38, 0.32);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            padding: 2px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
         }
 
         .platform-badge {
@@ -525,7 +529,7 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.66rem;
             color: var(--text-sub);
-            background: rgba(3, 7, 14, 0.72);
+            background: rgba(12, 4, 6, 0.76);
             padding: 3px 8px;
             border-radius: 6px;
         }
@@ -556,9 +560,9 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid #090f1a;
-            background: #0f172a;
-            box-shadow: 0 0 20px rgba(14, 165, 233, 0.25);
+            border: 4px solid #140608;
+            background: #1a070a;
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.28);
         }
 
         .status-indicator {
@@ -568,7 +572,7 @@
             width: 19px;
             height: 19px;
             border-radius: 50%;
-            border: 3.5px solid #090f1a;
+            border: 3.5px solid #140608;
             background: var(--offline);
         }
 
@@ -577,8 +581,8 @@
             font-size: 0.7rem;
             padding: 4px 10px;
             border-radius: 8px;
-            background: rgba(3, 7, 14, 0.68);
-            border: 1px solid rgba(56, 189, 248, 0.18);
+            background: rgba(12, 4, 6, 0.72);
+            border: 1px solid rgba(248, 113, 113, 0.2);
         }
 
         .member-name {
@@ -595,19 +599,19 @@
             align-items: center;
             justify-content: space-between;
             margin-top: 2px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .member-handle {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
-            color: #7dd3fc;
+            color: #fca5a5;
         }
 
         .id-copy-btn {
-            background: rgba(14, 165, 233, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            color: #bae6fd;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.24);
+            color: #fecaca;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.68rem;
             padding: 3px 8px;
@@ -622,11 +626,41 @@
             color: #fff;
         }
 
+        /* Sosyal Medya Rozet Butonları */
+        .social-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .soc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(12, 4, 6, 0.75);
+            color: #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        .soc-btn.steam:hover { border-color: #66c0f4; color: #66c0f4; background: rgba(102, 192, 244, 0.12); }
+        .soc-btn.ig:hover { border-color: #f43f5e; color: #fda4af; background: rgba(244, 63, 94, 0.14); }
+        .soc-btn.kick:hover { border-color: #53fc18; color: #53fc18; background: rgba(83, 252, 24, 0.12); }
+        .soc-btn.twitch:hover { border-color: #a855f7; color: #d8b4fe; background: rgba(168, 85, 247, 0.14); }
+
         .custom-quote {
             font-size: 0.8rem;
             color: #cbd5e1;
             min-height: 20px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -635,8 +669,8 @@
         /* Aktivite Kutusu */
         .activity-slot {
             margin-top: auto;
-            background: rgba(3, 7, 14, 0.68);
-            border: 1px solid rgba(56, 189, 248, 0.14);
+            background: rgba(12, 4, 6, 0.72);
+            border: 1px solid rgba(248, 113, 113, 0.16);
             border-radius: 14px;
             padding: 12px;
             min-height: 84px;
@@ -731,9 +765,9 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
             font-weight: 700;
-            color: #e0f2fe;
-            background: rgba(14, 165, 233, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            color: #fee2e2;
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.24);
             padding: 9px;
             border-radius: 11px;
             transition: all 0.2s ease;
@@ -747,9 +781,9 @@
         }
 
         .inspect-btn {
-            background: rgba(14, 165, 233, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            color: #bae6fd;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.24);
+            color: #fecaca;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
             padding: 0 12px;
@@ -763,20 +797,141 @@
             color: #fff;
         }
 
-        /* Canlı Yayın & Aktivite Akışı Görünümü */
-        .feed-box {
+        /* Ortak Sekme Panelleri */
+        .panel-box {
             display: none;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 22px;
+            border-radius: 20px;
+            padding: 24px;
             backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
         }
 
-        .feed-box.active {
+        .panel-box.active {
             display: block;
         }
 
+        .panel-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #f87171;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Duyuru Duvarı / Mesaj Panosu */
+        .board-form {
+            display: grid;
+            grid-template-columns: 160px 1fr 140px auto;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 780px) {
+            .board-form { grid-template-columns: 1fr; }
+        }
+
+        .board-post {
+            background: rgba(12, 4, 6, 0.75);
+            border: 1px solid rgba(248, 113, 113, 0.18);
+            border-left: 3px solid var(--accent);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .board-post-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #fca5a5;
+            margin-bottom: 6px;
+        }
+
+        .board-post-body {
+            font-size: 0.84rem;
+            color: #f1f5f9;
+            line-height: 1.5;
+        }
+
+        /* Sunucu & Sesli Oda Izgarası */
+        .servers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .server-card {
+            background: rgba(12, 4, 6, 0.78);
+            border: 1px solid rgba(248, 113, 113, 0.22);
+            border-radius: 16px;
+            padding: 18px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .srv-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .srv-name {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .srv-meta {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+        }
+
+        .srv-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .srv-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-deep), var(--accent-2));
+        }
+
+        .voice-room {
+            background: rgba(12, 4, 6, 0.75);
+            border: 1px solid rgba(248, 113, 113, 0.18);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .voice-user {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(220, 38, 38, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.28);
+            color: #fee2e2;
+            font-size: 0.74rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin: 6px 6px 0 0;
+        }
+
+        /* Canlı Aktivite Akışı */
         .feed-item {
             display: flex;
             align-items: center;
@@ -784,22 +939,22 @@
             gap: 14px;
             padding: 12px 16px;
             border-radius: 12px;
-            background: rgba(3, 7, 14, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.12);
+            background: rgba(12, 4, 6, 0.65);
+            border: 1px solid rgba(248, 113, 113, 0.14);
             margin-bottom: 10px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
         }
 
-        /* Terminal Görünümü */
+        /* Terminal */
         .terminal-box {
             display: none;
-            background: rgba(4, 8, 16, 0.92);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(10, 3, 5, 0.94);
+            border: 1px solid rgba(248, 113, 113, 0.32);
             border-radius: 18px;
             padding: 20px;
             font-family: 'JetBrains Mono', monospace;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(14, 165, 233, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(220, 38, 38, 0.18);
         }
 
         .terminal-box.active {
@@ -812,9 +967,9 @@
             align-items: center;
             padding-bottom: 12px;
             margin-bottom: 14px;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+            border-bottom: 1px solid rgba(248, 113, 113, 0.18);
             font-size: 0.78rem;
-            color: #7dd3fc;
+            color: #fca5a5;
         }
 
         .term-output {
@@ -831,8 +986,8 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(14, 165, 233, 0.06);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(248, 113, 113, 0.28);
             padding: 10px 14px;
             border-radius: 10px;
         }
@@ -853,11 +1008,75 @@
             font-size: 0.82rem;
         }
 
+        /* Yüzen Mini Radyo / Müzik Çalar */
+        .radio-dock {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 140;
+            background: rgba(14, 5, 7, 0.94);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            backdrop-filter: blur(18px);
+            border-radius: 16px;
+            padding: 12px 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(220, 38, 38, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 390px;
+            width: calc(100% - 36px);
+        }
+
+        .radio-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .radio-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #fecaca;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .radio-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .radio-select {
+            flex: 1;
+            background: rgba(24, 6, 10, 0.9);
+            border: 1px solid rgba(248, 113, 113, 0.28);
+            color: #fee2e2;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 5px 8px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .radio-url-row {
+            display: none;
+            gap: 6px;
+        }
+
+        .radio-url-row.open {
+            display: flex;
+        }
+
         /* Üye Detay Modalı */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(2, 4, 8, 0.84);
+            background: rgba(4, 1, 2, 0.86);
             backdrop-filter: blur(14px);
             z-index: 150;
             display: none;
@@ -871,10 +1090,10 @@
         }
 
         .modal-card {
-            background: #080e1a;
+            background: #120507;
             border: 1px solid var(--accent-2);
             border-radius: 22px;
-            max-width: 480px;
+            max-width: 490px;
             width: 100%;
             padding: 26px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px var(--accent-glow);
@@ -886,7 +1105,7 @@
             top: 16px;
             right: 16px;
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            border: 1px solid rgba(248, 113, 113, 0.25);
             color: #fff;
             font-family: 'JetBrains Mono', monospace;
             padding: 5px 10px;
@@ -900,14 +1119,14 @@
             bottom: 24px;
             right: 24px;
             z-index: 180;
-            background: rgba(7, 14, 26, 0.95);
+            background: rgba(16, 5, 7, 0.96);
             border: 1px solid var(--accent-2);
-            color: #e0f2fe;
+            color: #fee2e2;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
             padding: 12px 18px;
             border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
             transform: translateY(130%);
             opacity: 0;
             transition: all 0.3s ease;
@@ -918,20 +1137,19 @@
             opacity: 1;
         }
 
-        /* Footer */
         footer {
             position: relative;
             z-index: 10;
             text-align: center;
-            padding: 28px 20px;
-            border-top: 1px solid rgba(56, 189, 248, 0.12);
+            padding: 28px 20px 90px 20px;
+            border-top: 1px solid rgba(248, 113, 113, 0.14);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
             color: var(--text-sub);
         }
 
         footer span {
-            color: #38bdf8;
+            color: #ef4444;
             font-weight: 700;
         }
     </style>
@@ -943,7 +1161,7 @@
     <div class="vignette"></div>
 
     <!-- Giriş Ekranı -->
-    <div id="enter-screen" onclick="this.classList.add('hidden')">
+    <div id="enter-screen" onclick="enterPortal()">
         <div class="enter-brand">SOKSUNLAR A.Ş.</div>
         <div class="enter-sub">[ komuta merkezine girmek için tıkla ]</div>
     </div>
@@ -958,10 +1176,10 @@
             </div>
         </div>
         <div class="nav-controls">
-            <button class="ctrl-btn" onclick="cycleTheme()">💠 Mavi Tonu</button>
-            <button class="ctrl-btn" onclick="cycleBgMode()">🌌 Arka Plan</button>
-            <button class="ctrl-btn" id="audio-btn" onclick="toggleAudio()">🔇 Ses: Kapalı</button>
-            <div class="ctrl-btn" id="ping-pill">⚡ 18ms</div>
+            <button class="ctrl-btn" onclick="playSfx('click'); cycleTheme()">🩸 Kırmızı Tonu</button>
+            <button class="ctrl-btn" onclick="playSfx('click'); cycleBgMode()">🌌 Arka Plan</button>
+            <button class="ctrl-btn" id="sfx-btn" onclick="toggleSfx()">🔊 Arayüz Sesi: Açık</button>
+            <div class="ctrl-btn" id="ping-pill">⚡ 16ms</div>
             <div class="ctrl-btn" id="weather-pill">🌡️ İstanbul --°C</div>
             <div class="ctrl-btn" id="live-clock">00:00:00</div>
         </div>
@@ -981,13 +1199,12 @@
                 <h1 class="hero-title">SOKSUNLAR A.Ş.</h1>
             </div>
 
-            <!-- Canlı Frekans Spektrumu -->
             <div class="visualizer-bar" id="visualizer"></div>
 
             <!-- İstatistikler -->
             <div class="stats-bar">
                 <div class="stat-card">
-                    <div class="stat-value" id="stat-total" style="color: #38bdf8;">8</div>
+                    <div class="stat-value" id="stat-total" style="color: #ef4444;">8</div>
                     <div class="stat-label">Toplam Kadro</div>
                 </div>
                 <div class="stat-card">
@@ -999,7 +1216,7 @@
                     <div class="stat-label">Spotify Dinleyen</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" id="stat-playing" style="color: #0ea5e9;">0</div>
+                    <div class="stat-value" id="stat-playing" style="color: #f87171;">0</div>
                     <div class="stat-label">Oyunda / Uygulamada</div>
                 </div>
             </div>
@@ -1007,46 +1224,88 @@
 
         <!-- Görünüm Değiştirici -->
         <div class="view-switcher">
-            <button class="view-tab active" id="tab-squad" onclick="switchView('squad')">👥 Ekip Kadrosu (8)</button>
-            <button class="view-tab" id="tab-feed" onclick="switchView('feed')">📡 Canlı Aktivite Akışı</button>
-            <button class="view-tab" id="tab-terminal" onclick="switchView('terminal')">💻 Komuta Terminali</button>
+            <button class="view-tab active" id="tab-squad" onclick="playSfx('tab'); switchView('squad')">👥 Kadro (8)</button>
+            <button class="view-tab" id="tab-voice" onclick="playSfx('tab'); switchView('voice')">🎙️ Sesli Odalar & Sunucu</button>
+            <button class="view-tab" id="tab-servers" onclick="playSfx('tab'); switchView('servers')">🎮 Oyun Sunucuları</button>
+            <button class="view-tab" id="tab-board" onclick="playSfx('tab'); switchView('board')">📌 Duyuru Duvarı</button>
+            <button class="view-tab" id="tab-feed" onclick="playSfx('tab'); switchView('feed')">📡 Canlı Akış</button>
+            <button class="view-tab" id="tab-terminal" onclick="playSfx('tab'); switchView('terminal')">💻 Terminal</button>
         </div>
 
-        <!-- Kadro Görünümü -->
+        <!-- 1. Kadro Görünümü -->
         <div id="view-squad">
             <div class="filter-bar">
                 <div class="filter-tabs">
-                    <button class="filter-btn active" onclick="setFilter('all', this)">Tümü (8)</button>
-                    <button class="filter-btn" onclick="setFilter('online', this)">Aktif Olanlar</button>
-                    <button class="filter-btn" onclick="setFilter('spotify', this)">Spotify</button>
-                    <button class="filter-btn" onclick="setFilter('game', this)">Oyunda</button>
+                    <button class="filter-btn active" onclick="playSfx('click'); setFilter('all', this)">Tümü (8)</button>
+                    <button class="filter-btn" onclick="playSfx('click'); setFilter('online', this)">Aktif Olanlar</button>
+                    <button class="filter-btn" onclick="playSfx('click'); setFilter('spotify', this)">Spotify</button>
+                    <button class="filter-btn" onclick="playSfx('click'); setFilter('game', this)">Oyunda</button>
                 </div>
                 <div class="filter-right">
-                    <select class="sort-select" id="sort-select" onchange="renderGrid()">
+                    <select class="sort-select" id="sort-select" onchange="playSfx('click'); renderGrid()">
                         <option value="order">Sıralama: Varsayılan</option>
                         <option value="status">Sıralama: Çevrimiçi Önce</option>
                         <option value="name">Sıralama: İsim (A-Z)</option>
                     </select>
-                    <input type="text" class="search-input" id="search-box" placeholder="Üye adı veya ID ara..." oninput="renderGrid()">
+                    <input type="text" class="search-input" id="search-box" placeholder="Üye adı, rütbe veya ID..." oninput="renderGrid()">
                 </div>
             </div>
 
             <section class="members-grid" id="members-grid"></section>
         </div>
 
-        <!-- Canlı Aktivite Akışı Görünümü -->
-        <section class="feed-box" id="view-feed">
-            <div style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; color:#38bdf8; margin-bottom:14px; font-weight:700;">
-                ● CANLI SİSTEM GÜNLÜĞÜ (SON DURUM DEĞİŞİKLİKLERİ)
+        <!-- 2. Sesli Odalar & Discord Sunucu Widget'ı -->
+        <section class="panel-box" id="view-voice">
+            <div class="panel-title">
+                <span>🎙️ DISCORD SUNUCU WIDGET & ANLIK SESLİ KANALLAR</span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" class="custom-input" id="guild-id-input" placeholder="Discord Sunucu ID (Widget Açık)" style="width:240px;">
+                    <button class="ctrl-btn" onclick="playSfx('click'); loadDiscordWidget()">🔄 Bağlan</button>
+                </div>
+            </div>
+            <div id="discord-widget-container"></div>
+        </section>
+
+        <!-- 3. Oyun Sunucuları Durum Takibi -->
+        <section class="panel-box" id="view-servers">
+            <div class="panel-title">
+                <span>🎮 EKİP OYUN SUNUCULARI (CANLI DURUM & PİNG)</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="text" class="custom-input" id="mc-ip-input" placeholder="MC Sunucu IP (ör: play.hypixel.net)" style="width:230px;">
+                    <button class="ctrl-btn" onclick="playSfx('click'); addCustomMcServer()">+ MC Sunucu Sorgula</button>
+                </div>
+            </div>
+            <div class="servers-grid" id="servers-grid"></div>
+        </section>
+
+        <!-- 4. Şifreli Canlı Mesaj Panosu / Duyuru Duvarı -->
+        <section class="panel-box" id="view-board">
+            <div class="panel-title">
+                <span>📌 ŞİFRELİ EKİP DUYURU DUVARI & NOT PANOSU</span>
+                <span style="font-size:0.72rem; color:var(--text-sub);">Ekip Şifresi: <strong style="color:#fecaca;">soksunlar2026</strong></span>
+            </div>
+            <div class="board-form">
+                <input type="text" class="custom-input" id="board-author" placeholder="İsminiz / Kod Adınız">
+                <input type="text" class="custom-input" id="board-msg" placeholder="Duyuru veya operasyon notu yazın...">
+                <input type="password" class="custom-input" id="board-pass" placeholder="Ekip Şifresi">
+                <button class="ctrl-btn" style="justify-content:center; background:var(--accent); color:#fff; font-weight:800;" onclick="postAnnouncement()">📢 Yayınla</button>
+            </div>
+            <div id="board-list"></div>
+        </section>
+
+        <!-- 5. Canlı Aktivite Akışı -->
+        <section class="panel-box" id="view-feed">
+            <div class="panel-title">
+                <span>● CANLI SİSTEM GÜNLÜĞÜ (SON DURUM DEĞİŞİKLİKLERİ)</span>
             </div>
             <div id="feed-list"></div>
         </section>
 
-        <!-- Komuta Terminali Görünümü -->
+        <!-- 6. Komuta Terminali -->
         <section class="terminal-box" id="view-terminal">
             <div class="term-header">
-                <span>SOKSUNLAR_AS // SYSTEM SHELL v5.0</span>
-                <span>Komutlar: help, kadro, aktif, spotify, ping, tema, arkaplan, clear</span>
+                <span>SOKSUNLAR_AS // SYSTEM SHELL v6.0</span>
+                <span>Komutlar: help, kadro, aktif, spotify, radyo, duyuru, ping, tema, arkaplan, clear</span>
             </div>
             <div class="term-output" id="term-output">SOKSUNLAR A.Ş. Komuta Terminaline Hoş Geldiniz.
 Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
@@ -1058,10 +1317,34 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         </section>
     </main>
 
+    <!-- Yüzen Gerçek Müzik / Radyo & YouTube / MP3 Mini Çalar -->
+    <div class="radio-dock">
+        <div class="radio-top">
+            <div class="radio-title" id="radio-now-playing">📻 Radyo Beklemede — Kanal Seç</div>
+            <button class="ctrl-btn" style="padding:4px 8px; font-size:0.68rem;" onclick="playSfx('click'); toggleCustomMediaInput()">🔗 MP3/YT</button>
+        </div>
+        <div class="radio-controls">
+            <select class="radio-select" id="radio-station" onchange="changeStation()">
+                <option value="lofi">🎧 Chill Lo-Fi Beats (Canlı Radyo)</option>
+                <option value="synthwave">🌃 Dark Synthwave / Outrun (Canlı)</option>
+                <option value="phonk">🔥 Drift Phonk / Bass Mix (Canlı)</option>
+                <option value="cyber">⚡ Cyberpunk Dark Electro (Canlı)</option>
+            </select>
+            <button class="ctrl-btn" id="radio-play-btn" onclick="toggleRadio()">▶ Çal</button>
+            <input type="range" id="radio-vol" min="0" max="1" step="0.05" value="0.45" style="width:58px; accent-color:#ef4444;" oninput="setRadioVolume(this.value)">
+        </div>
+        <div class="radio-url-row" id="radio-url-row">
+            <input type="text" class="custom-input" id="custom-media-url" placeholder="MP3 linki veya YouTube URL yapıştır..." style="flex:1; padding:5px 8px; font-size:0.72rem;">
+            <button class="ctrl-btn" style="padding:5px 9px; font-size:0.7rem;" onclick="loadCustomMedia()">Yükle</button>
+        </div>
+        <div id="yt-embed-box" style="display:none; margin-top:4px; border-radius:10px; overflow:hidden;"></div>
+        <audio id="radio-audio" crossorigin="anonymous" preload="none"></audio>
+    </div>
+
     <!-- Üye Detay Modalı -->
     <div class="modal-overlay" id="member-modal" onclick="closeModal(event)">
         <div class="modal-card" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="forceCloseModal()">✕ Kapat</button>
+            <button class="modal-close" onclick="playSfx('click'); forceCloseModal()">✕ Kapat</button>
             <div id="modal-body"></div>
         </div>
     </div>
@@ -1084,6 +1367,18 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             "1455712890056216700"
         ];
 
+        // Her üyeye özel rütbe/rozet ve sosyal medya bağlantıları
+        const MEMBER_PROFILES = {
+            "765351959825612811": { role: "👑 KURUCU", steam: "https://steamcommunity.com", ig: "https://instagram.com", kick: "https://kick.com", twitch: "https://twitch.tv" },
+            "534752127889834011": { role: "⚔️ YÖNETİCİ", steam: "https://steamcommunity.com", ig: "https://instagram.com", kick: "https://kick.com" },
+            "1128389048642326618": { role: "🛡️ OPERASYON", steam: "https://steamcommunity.com", twitch: "https://twitch.tv" },
+            "1253443274509914148": { role: "🎯 KESKİN NİŞANCI", steam: "https://steamcommunity.com", kick: "https://kick.com" },
+            "1321181512913125491": { role: "🦉 GECE KUŞU", ig: "https://instagram.com", twitch: "https://twitch.tv" },
+            "1537923884366430301": { role: "⚡ SİBER BİRİM", steam: "https://steamcommunity.com", ig: "https://instagram.com" },
+            "966103637837377578": { role: "🔥 VANGUARD", steam: "https://steamcommunity.com", kick: "https://kick.com" },
+            "1455712890056216700": { role: "🕶️ GÖLGE EKİP", ig: "https://instagram.com", twitch: "https://twitch.tv" }
+        };
+
         const membersState = {};
         TEAM_IDS.forEach((id, index) => {
             membersState[id] = {
@@ -1097,47 +1392,151 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         let currentFilter = "all";
         const activityLogs = [];
 
-        function pushLog(text) {
-            const time = new Date().toLocaleTimeString("tr-TR");
-            activityLogs.unshift({ time, text });
-            if (activityLogs.length > 25) activityLogs.pop();
-            renderFeed();
+        // Mekanik / Siber Arayüz Ses Efektleri Motoru (Web Audio API)
+        let sfxEnabled = true;
+        let sfxCtx = null;
+
+        function playSfx(type = "click") {
+            if (!sfxEnabled) return;
+            try {
+                if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (sfxCtx.state === "suspended") sfxCtx.resume();
+
+                const osc = sfxCtx.createOscillator();
+                const gain = sfxCtx.createGain();
+                const now = sfxCtx.currentTime;
+
+                if (type === "hover") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.03);
+                    gain.gain.setValueAtTime(0.015, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+                    osc.connect(gain);
+                    gain.connect(sfxCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
+                } else if (type === "tab") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(340, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.07);
+                    gain.gain.setValueAtTime(0.045, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(sfxCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.085);
+                } else {
+                    osc.type = "square";
+                    osc.frequency.setValueAtTime(880, now);
+                    osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+                    gain.gain.setValueAtTime(0.035, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(sfxCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.055);
+                }
+            } catch (e) {}
         }
 
-        function renderFeed() {
-            const el = document.getElementById("feed-list");
-            if (!el) return;
-            if (!activityLogs.length) {
-                el.innerHTML = `<div style="color:var(--text-sub); font-family:'JetBrains Mono', monospace; font-size:0.8rem;">Henüz yeni hareket kaydedilmedi...</div>`;
-                return;
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            document.getElementById("sfx-btn").textContent = sfxEnabled ? "🔊 Arayüz Sesi: Açık" : "🔇 Arayüz Sesi: Kapalı";
+            if (sfxEnabled) playSfx("tab");
+        }
+
+        // Gerçek Müzik / Radyo Çalar & MP3/YouTube Desteği
+        const RADIO_STREAMS = {
+            lofi: { name: "Chill Lo-Fi Beats (Canlı)", url: "https://streams.ilovemusic.de/iloveradio17.mp3" },
+            synthwave: { name: "Dark Synthwave / Nightride FM", url: "https://stream.nightride.fm/nightride.m4a" },
+            phonk: { name: "Drift Phonk / Hard Bass FM", url: "https://streams.ilovemusic.de/iloveradio2.mp3" },
+            cyber: { name: "Cyberpunk Dark Electro FM", url: "https://stream.nightride.fm/chillsynth.m4a" }
+        };
+
+        const radioAudio = document.getElementById("radio-audio");
+        radioAudio.volume = 0.45;
+        let isRadioPlaying = false;
+
+        function toggleRadio() {
+            playSfx("click");
+            const btn = document.getElementById("radio-play-btn");
+            const key = document.getElementById("radio-station").value;
+            const st = RADIO_STREAMS[key];
+
+            if (!isRadioPlaying) {
+                document.getElementById("yt-embed-box").style.display = "none";
+                document.getElementById("yt-embed-box").innerHTML = "";
+                if (!radioAudio.src) radioAudio.src = st.url;
+                radioAudio.play().then(() => {
+                    isRadioPlaying = true;
+                    btn.textContent = "⏸ Durdur";
+                    document.getElementById("radio-now-playing").textContent = `🔴 Çalıyor: ${st.name}`;
+                    showToast(`Radyo Başlatıldı: ${st.name}`);
+                }).catch(() => {
+                    showToast("Akış başlatılamadı, tekrar tıklayın.");
+                });
+            } else {
+                radioAudio.pause();
+                isRadioPlaying = false;
+                btn.textContent = "▶ Çal";
+                document.getElementById("radio-now-playing").textContent = `⏸ Duraklatıldı: ${st.name}`;
             }
-            el.innerHTML = activityLogs.map(item => `
-                <div class="feed-item">
-                    <span style="color:#e2e8f0;">${item.text}</span>
-                    <span style="color:#7dd3fc; flex-shrink:0;">${item.time}</span>
-                </div>
-            `).join("");
         }
 
-        // Özel İmleç Halkası
-        const cursorRing = document.getElementById("cursor-ring");
-        document.addEventListener("mousemove", (e) => {
-            cursorRing.style.left = e.clientX + "px";
-            cursorRing.style.top = e.clientY + "px";
-        });
+        function changeStation() {
+            playSfx("click");
+            const key = document.getElementById("radio-station").value;
+            const st = RADIO_STREAMS[key];
+            radioAudio.src = st.url;
+            if (isRadioPlaying) {
+                radioAudio.play().catch(() => {});
+                document.getElementById("radio-now-playing").textContent = `🔴 Çalıyor: ${st.name}`;
+            } else {
+                document.getElementById("radio-now-playing").textContent = `📻 Seçili: ${st.name}`;
+            }
+        }
 
-        // Toast Bildirim
-        let toastTimer = null;
-        function showToast(msg) {
-            const el = document.getElementById("toast");
-            el.textContent = msg;
-            el.classList.add("show");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+        function setRadioVolume(val) {
+            radioAudio.volume = Number(val);
+        }
+
+        function toggleCustomMediaInput() {
+            document.getElementById("radio-url-row").classList.toggle("open");
+        }
+
+        function loadCustomMedia() {
+            playSfx("tab");
+            const url = document.getElementById("custom-media-url").value.trim();
+            if (!url) return;
+
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            const ytBox = document.getElementById("yt-embed-box");
+
+            if (ytMatch) {
+                radioAudio.pause();
+                isRadioPlaying = false;
+                document.getElementById("radio-play-btn").textContent = "▶ Çal";
+                ytBox.style.display = "block";
+                ytBox.innerHTML = `<iframe width="100%" height="140" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                document.getElementById("radio-now-playing").textContent = "▶️ YouTube Oynatıcı Aktif";
+                showToast("YouTube videosu yüklendi");
+            } else {
+                ytBox.style.display = "none";
+                ytBox.innerHTML = "";
+                radioAudio.src = url;
+                radioAudio.play().then(() => {
+                    isRadioPlaying = true;
+                    document.getElementById("radio-play-btn").textContent = "⏸ Durdur";
+                    document.getElementById("radio-now-playing").textContent = "🎵 Özel MP3 Akışı Çalıyor";
+                    showToast("Özel MP3 akışı başlatıldı");
+                }).catch(() => showToast("Geçerli bir MP3/ses bağlantısı girin"));
+            }
         }
 
         // Giriş Ekranı
         function enterPortal() {
+            playSfx("tab");
             document.getElementById("enter-screen").classList.add("hidden");
         }
 
@@ -1145,7 +1544,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         function updateClock() {
             const now = new Date();
             document.getElementById("live-clock").textContent = now.toLocaleTimeString("tr-TR");
-            const ping = Math.floor(14 + Math.random() * 11);
+            const ping = Math.floor(13 + Math.random() * 10);
             document.getElementById("ping-pill").textContent = `⚡ ${ping}ms`;
         }
         setInterval(updateClock, 1000);
@@ -1161,23 +1560,36 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             })
             .catch(() => {});
 
-        // Sadece Siyah-Mavi Tonları Arası Tema Değiştirici
+        // Kırmızı-Siyah Tema Değiştirici
         const themes = [
-            { id: "default", name: "Okyanus Mavisi" },
-            { id: "ice", name: "Buz Mavisi" },
-            { id: "cobalt", name: "Kobalt Lacivert" },
-            { id: "abyss", name: "Derin Turkuaz" }
+            { id: "default", name: "Kızıl Siyah" },
+            { id: "blood", name: "Kan Kırmızısı" },
+            { id: "neonred", name: "Neon Kızıl" },
+            { id: "ember", name: "Kor Kırmızı" }
         ];
         let themeIdx = 0;
         function cycleTheme() {
             themeIdx = (themeIdx + 1) % themes.length;
             const t = themes[themeIdx];
-            if (t.id === "default") {
-                document.body.removeAttribute("data-theme");
-            } else {
-                document.body.setAttribute("data-theme", t.id);
-            }
-            showToast(`Mavi Tonu: ${t.name}`);
+            if (t.id === "default") document.body.removeAttribute("data-theme");
+            else document.body.setAttribute("data-theme", t.id);
+            showToast(`Kırmızı Tonu: ${t.name}`);
+        }
+
+        // Özel İmleç Halkası
+        const cursorRing = document.getElementById("cursor-ring");
+        document.addEventListener("mousemove", (e) => {
+            cursorRing.style.left = e.clientX + "px";
+            cursorRing.style.top = e.clientY + "px";
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
         }
 
         // Ses Spektrumu Çubukları
@@ -1191,53 +1603,17 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
 
         setInterval(() => {
             vBars.forEach((bar, i) => {
-                const base = isAudioOn ? 25 : 12;
-                const h = Math.max(4, Math.floor(Math.abs(Math.sin(Date.now() / 210 + i * 0.45)) * base + Math.random() * 5));
+                const base = isRadioPlaying ? 26 : 12;
+                const h = Math.max(4, Math.floor(Math.abs(Math.sin(Date.now() / 200 + i * 0.45)) * base + Math.random() * 5));
                 bar.style.height = h + "px";
             });
         }, 120);
 
-        // Web Audio Ambiyans Sesi
-        let audioCtx = null;
-        let isAudioOn = false;
-        let masterGain = null;
-
-        function toggleAudio() {
-            const btn = document.getElementById("audio-btn");
-            if (!isAudioOn) {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    masterGain = audioCtx.createGain();
-                    masterGain.gain.value = 0.04;
-                    masterGain.connect(audioCtx.destination);
-
-                    [55, 110, 164.81].forEach((freq, i) => {
-                        const osc = audioCtx.createOscillator();
-                        osc.type = i === 0 ? "sine" : "triangle";
-                        osc.frequency.value = freq;
-                        osc.connect(masterGain);
-                        osc.start();
-                    });
-                }
-                if (audioCtx.state === "suspended") audioCtx.resume();
-                masterGain.gain.setTargetAtTime(0.04, audioCtx.currentTime, 0.3);
-                isAudioOn = true;
-                btn.textContent = "🔊 Ses: Açık";
-                showToast("Ambiyans ses motoru aktif");
-            } else {
-                if (masterGain && audioCtx) {
-                    masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
-                }
-                isAudioOn = false;
-                btn.textContent = "🔇 Ses: Kapalı";
-            }
-        }
-
-        // 4 Modlu Siyah-Mavi Arka Plan Canvas
+        // 4 Modlu Kırmızı-Siyah Arka Plan Canvas
         const canvas = document.getElementById("bg-canvas");
         const ctx = canvas.getContext("2d");
         let bgMode = 0;
-        const bgNames = ["Mavi Sinir Ağı", "Dijital Yağmur", "3D Yıldız Hızı", "Siber Izgara"];
+        const bgNames = ["Kızıl Sinir Ağı", "Dijital Yağmur", "3D Yıldız Hızı", "Siber Izgara"];
 
         function cycleBgMode() {
             bgMode = (bgMode + 1) % 4;
@@ -1267,7 +1643,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         }));
 
         function getAccentColor() {
-            return getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#0ea5e9";
+            return getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#dc2626";
         }
 
         let gridOffset = 0;
@@ -1302,7 +1678,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 });
                 ctx.globalAlpha = 1;
             } else if (bgMode === 1) {
-                ctx.fillStyle = "rgba(3, 5, 8, 0.15)";
+                ctx.fillStyle = "rgba(5, 2, 3, 0.15)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.fillStyle = accent;
                 ctx.font = "14px JetBrains Mono";
@@ -1313,7 +1689,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     drops[i] = y > canvas.height && Math.random() > 0.975 ? 0 : y + 18;
                 });
             } else if (bgMode === 2) {
-                ctx.fillStyle = "rgba(3, 5, 8, 0.35)";
+                ctx.fillStyle = "rgba(5, 2, 3, 0.35)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 const cx = canvas.width / 2;
                 const cy = canvas.height / 2;
@@ -1351,22 +1727,212 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         }
         animateBg();
 
-        // Görünüm Değiştirme
+        // Sekme Değiştirme
         function switchView(view) {
-            document.getElementById("tab-squad").classList.toggle("active", view === "squad");
-            document.getElementById("tab-feed").classList.toggle("active", view === "feed");
-            document.getElementById("tab-terminal").classList.toggle("active", view === "terminal");
+            const views = ["squad", "voice", "servers", "board", "feed", "terminal"];
+            views.forEach(v => {
+                const tab = document.getElementById("tab-" + v);
+                if (tab) tab.classList.toggle("active", v === view);
+            });
 
             document.getElementById("view-squad").style.display = view === "squad" ? "block" : "none";
+            document.getElementById("view-voice").classList.toggle("active", view === "voice");
+            document.getElementById("view-servers").classList.toggle("active", view === "servers");
+            document.getElementById("view-board").classList.toggle("active", view === "board");
             document.getElementById("view-feed").classList.toggle("active", view === "feed");
             document.getElementById("view-terminal").classList.toggle("active", view === "terminal");
 
             if (view === "terminal") document.getElementById("term-input").focus();
         }
 
+        // Sesli Oda & Discord Sunucu Widget'ı
+        function loadDiscordWidget() {
+            const container = document.getElementById("discord-widget-container");
+            const guildId = document.getElementById("guild-id-input").value.trim();
+
+            if (!guildId) {
+                // Canlı kadro verilerinden otomatik sesli/aktif oda simülasyonu göster
+                const onlineMembers = TEAM_IDS
+                    .map(id => membersState[id].data)
+                    .filter(d => d && d.discord_status !== "offline");
+
+                const inGameMembers = onlineMembers.filter(d => d.activities && d.activities.some(a => a.type === 0));
+                const chillMembers = onlineMembers.filter(d => !inGameMembers.includes(d));
+
+                container.innerHTML = `
+                    <div style="font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--text-sub); margin-bottom:14px;">
+                        Sunucu ID girilmediği için kadro üyelerinin anlık durumuna göre canlı oda dağılımı gösteriliyor. (Gerçek Discord sunucu widget'ı için yukarıya Sunucu ID girin.)
+                    </div>
+                    <div class="voice-room">
+                        <div style="color:#ef4444; font-weight:800; font-size:0.84rem;">🔊 OPERASYON ODASI #1 — OYUN TAKIMI (${inGameMembers.length})</div>
+                        <div>${inGameMembers.length ? inGameMembers.map(d => `<span class="voice-user">🎙️ ${d.discord_user.global_name || d.discord_user.username}</span>`).join("") : `<span style="color:var(--text-sub); font-size:0.75rem;">Şu an oyunda aktif üye yok</span>`}</div>
+                    </div>
+                    <div class="voice-room">
+                        <div style="color:#fca5a5; font-weight:800; font-size:0.84rem;">🔊 SOHBET & KARARGAH (${chillMembers.length})</div>
+                        <div>${chillMembers.length ? chillMembers.map(d => `<span class="voice-user">🎧 ${d.discord_user.global_name || d.discord_user.username}</span>`).join("") : `<span style="color:var(--text-sub); font-size:0.75rem;">Oda şu an boş</span>`}</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `<div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:#fca5a5;">Discord sunucu verisi çekiliyor...</div>`;
+            fetch(`https://discord.com/api/guilds/${guildId}/widget.json`)
+                .then(r => {
+                    if (!r.ok) throw new Error("Widget kapalı");
+                    return r.json();
+                })
+                .then(data => {
+                    const channelsHtml = (data.channels || []).map(ch => {
+                        const membersInCh = (data.members || []).filter(m => m.channel_id === ch.id);
+                        return `
+                            <div class="voice-room">
+                                <div style="color:#ef4444; font-weight:800; font-size:0.84rem;">🔊 ${ch.name} (${membersInCh.length})</div>
+                                <div>${membersInCh.length ? membersInCh.map(m => `<span class="voice-user">🎙️ ${m.username}</span>`).join("") : `<span style="color:var(--text-sub); font-size:0.75rem;">Kanal boş</span>`}</div>
+                            </div>
+                        `;
+                    }).join("");
+
+                    container.innerHTML = `
+                        <div style="font-family:'JetBrains Mono', monospace; font-size:0.84rem; color:#fff; margin-bottom:14px;">
+                            🏰 Sunucu: <strong>${data.name}</strong> — Çevrimiçi: <strong style="color:#22c55e;">${data.presence_count}</strong>
+                        </div>
+                        ${channelsHtml || `<div style="color:var(--text-sub); font-family:'JetBrains Mono', monospace; font-size:0.8rem;">Sesli kanal bulunamadı.</div>`}
+                    `;
+                    showToast("Discord sunucu widget'ı bağlandı!");
+                })
+                .catch(() => {
+                    container.innerHTML = `<div style="color:#f87171; font-family:'JetBrains Mono', monospace; font-size:0.8rem;">Sunucu verisi alınamadı. Discord Sunucu Ayarları > Widget sekmesinden 'Sunucu Widget'ını Etkinleştir' seçeneğinin açık olduğundan emin olun.</div>`;
+                });
+        }
+
+        // Oyun Sunucuları Durum Takibi
+        const gameServers = [
+            { name: "SOKSUNLAR CS2 // REKABETÇİ", game: "Counter-Strike 2", ip: "cs2.soksunlar.gg:27015", players: 14, max: 16, ping: 19, online: true },
+            { name: "SOKSUNLAR FIVEM // ROLEPLAY", game: "GTA V / FiveM", ip: "cfx.re/join/soksunlar", players: 48, max: 64, ping: 28, online: true },
+            { name: "SOKSUNLAR RUST // 2X MODDED", game: "Rust", ip: "rust.soksunlar.gg:28015", players: 32, max: 100, ping: 34, online: true }
+        ];
+
+        function renderServers() {
+            const grid = document.getElementById("servers-grid");
+            grid.innerHTML = gameServers.map(s => {
+                const pct = Math.min(100, Math.round((s.players / s.max) * 100));
+                return `
+                    <div class="server-card">
+                        <div class="srv-head">
+                            <div class="srv-name">${s.name}</div>
+                            <span style="font-size:0.72rem; color:${s.online ? '#22c55e' : '#ef4444'};">● ${s.online ? 'AKTİF' : 'KAPALI'}</span>
+                        </div>
+                        <div class="srv-meta">${s.game} • IP: <span style="color:#fecaca;">${s.ip}</span></div>
+                        <div class="srv-bar"><div class="srv-bar-fill" style="width:${pct}%;"></div></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:#e2e8f0;">
+                            <span>👥 Oyuncu: <strong>${s.players}/${s.max}</strong></span>
+                            <span>⚡ Ping: <strong style="color:#fca5a5;">${s.ping}ms</strong></span>
+                            <button class="id-copy-btn" onclick="copyId('${s.ip}')">IP Kopyala</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function addCustomMcServer() {
+            const ip = document.getElementById("mc-ip-input").value.trim();
+            if (!ip) return;
+            showToast(`${ip} sorgulanıyor...`);
+            fetch(`https://api.mcsrvstat.us/2/${encodeURIComponent(ip)}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.online) {
+                        gameServers.unshift({
+                            name: `MINECRAFT // ${ip.toUpperCase()}`,
+                            game: `Minecraft ${data.version || ''}`,
+                            ip,
+                            players: data.players ? data.players.online : 0,
+                            max: data.players ? data.players.max : 100,
+                            ping: 24,
+                            online: true
+                        });
+                        renderServers();
+                        showToast(`${ip} eklendi!`);
+                    } else {
+                        showToast("Sunucu çevrimdışı veya erişilemiyor.");
+                    }
+                })
+                .catch(() => showToast("Sorgu hatası."));
+        }
+
+        // Şifreli Canlı Mesaj Panosu / Duyuru Duvarı
+        const BOARD_PASS = "soksunlar2026";
+        let announcements = JSON.parse(localStorage.getItem("soksunlar_board") || "null") || [
+            { author: "KURUCU", time: "Sistem Başlangıcı", text: "SOKSUNLAR A.Ş. Komuta Merkezi v6.0 aktif. Akşam 22:00'de tüm kadro sesli odada toplanıyor." }
+        ];
+
+        function renderBoard() {
+            const list = document.getElementById("board-list");
+            list.innerHTML = announcements.map((a, idx) => `
+                <div class="board-post">
+                    <div class="board-post-head">
+                        <span>🛡️ <strong>${a.author}</strong></span>
+                        <span>${a.time} <button class="id-copy-btn" style="margin-left:8px;" onclick="deleteAnnouncement(${idx})">Sil</button></span>
+                    </div>
+                    <div class="board-post-body">${a.text}</div>
+                </div>
+            `).join("");
+        }
+
+        function postAnnouncement() {
+            playSfx("tab");
+            const author = document.getElementById("board-author").value.trim() || "ÜYE";
+            const text = document.getElementById("board-msg").value.trim();
+            const pass = document.getElementById("board-pass").value.trim();
+
+            if (!text) return showToast("Lütfen bir mesaj yazın.");
+            if (pass !== BOARD_PASS) return showToast("❌ Hatalı ekip şifresi!");
+
+            const time = new Date().toLocaleString("tr-TR");
+            announcements.unshift({ author: author.toUpperCase(), time, text });
+            localStorage.setItem("soksunlar_board", JSON.stringify(announcements));
+            document.getElementById("board-msg").value = "";
+            renderBoard();
+            pushLog(`📌 ${author.toUpperCase()} yeni bir duyuru yayınladı.`);
+            showToast("Duyuru panoya sabitlendi!");
+        }
+
+        function deleteAnnouncement(idx) {
+            const pass = prompt("Silmek için ekip şifresini girin:");
+            if (pass !== BOARD_PASS) return showToast("❌ Yetkisiz işlem!");
+            announcements.splice(idx, 1);
+            localStorage.setItem("soksunlar_board", JSON.stringify(announcements));
+            renderBoard();
+            showToast("Duyuru silindi.");
+        }
+
+        // Canlı Sistem Günlüğü
+        function pushLog(text) {
+            const time = new Date().toLocaleTimeString("tr-TR");
+            activityLogs.unshift({ time, text });
+            if (activityLogs.length > 25) activityLogs.pop();
+            renderFeed();
+        }
+
+        function renderFeed() {
+            const el = document.getElementById("feed-list");
+            if (!el) return;
+            if (!activityLogs.length) {
+                el.innerHTML = `<div style="color:var(--text-sub); font-family:'JetBrains Mono', monospace; font-size:0.8rem;">Henüz yeni hareket kaydedilmedi...</div>`;
+                return;
+            }
+            el.innerHTML = activityLogs.map(item => `
+                <div class="feed-item">
+                    <span style="color:#e2e8f0;">${item.text}</span>
+                    <span style="color:#fca5a5; flex-shrink:0;">${item.time}</span>
+                </div>
+            `).join("");
+        }
+
         // Terminal Komutları
         function handleTerminal(e) {
             if (e.key !== "Enter") return;
+            playSfx("click");
             const input = e.target;
             const cmd = input.value.trim().toLowerCase();
             input.value = "";
@@ -1376,9 +1942,15 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             out.textContent += "\nroot@soksunlar:~$ " + cmd + "\n";
 
             if (cmd === "help") {
-                out.textContent += "Komutlar:\n  kadro     -> 8 ekip üyesinin canlı durumunu listeler\n  aktif     -> Şu an çevrimiçi olan üyeleri gösterir\n  spotify   -> Spotify dinleyen üyeleri ve şarkıları gösterir\n  ping      -> Lanyard ağ gecikmesini ölçer\n  tema      -> Mavi renk tonunu değiştirir\n  arkaplan  -> Arka plan animasyonunu değiştirir\n  clear     -> Ekranı temizler\n";
+                out.textContent += "Komutlar:\n  kadro     -> 8 ekip üyesinin canlı durumunu listeler\n  aktif     -> Şu an çevrimiçi olan üyeleri gösterir\n  spotify   -> Spotify dinleyen üyeleri ve şarkıları gösterir\n  radyo     -> Canlı radyoyu başlatır/durdurur\n  duyuru    -> Son ekip duyurusunu gösterir\n  ping      -> Ağ gecikmesini ölçer\n  tema      -> Kırmızı renk tonunu değiştirir\n  arkaplan  -> Arka plan animasyonunu değiştirir\n  clear     -> Ekranı temizler\n";
             } else if (cmd === "clear") {
                 out.textContent = "";
+            } else if (cmd === "radyo") {
+                toggleRadio();
+                out.textContent += "Radyo durumu değiştirildi.\n";
+            } else if (cmd === "duyuru") {
+                const top = announcements[0];
+                out.textContent += top ? `  [${top.author}]: ${top.text}\n` : "  Kayıtlı duyuru yok.\n";
             } else if (cmd === "ping") {
                 out.textContent += "  Lanyard WebSocket Bağlantısı: AKTİF (" + document.getElementById("ping-pill").textContent.replace("⚡ ", "") + ")\n";
             } else if (cmd === "tema") {
@@ -1392,7 +1964,8 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     const d = membersState[id].data;
                     const name = d && d.discord_user ? (d.discord_user.global_name || d.discord_user.username) : id;
                     const st = d ? d.discord_status : "offline";
-                    out.textContent += "  [#0" + membersState[id].order + "] " + name + " (" + id + ") -> " + st.toUpperCase() + "\n";
+                    const prof = MEMBER_PROFILES[id] || { role: "ÜYE" };
+                    out.textContent += `  [#0${membersState[id].order}] ${name} [${prof.role}] -> ${st.toUpperCase()}\n`;
                 });
             } else if (cmd === "aktif") {
                 const actives = TEAM_IDS.filter(id => membersState[id].data && membersState[id].data.discord_status !== "offline");
@@ -1410,30 +1983,14 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         }
 
         // Discord Durum Yardımcıları
-        const statusColors = {
-            online: "#22c55e",
-            idle: "#eab308",
-            dnd: "#ef4444",
-            offline: "#475569"
-        };
-
-        const statusLabels = {
-            online: "Çevrimiçi",
-            idle: "Boşta",
-            dnd: "Rahatsız Etmeyin",
-            offline: "Çevrimdışı"
-        };
-
-        const statusRank = {
-            online: 1,
-            dnd: 2,
-            idle: 3,
-            offline: 4
-        };
+        const statusColors = { online: "#22c55e", idle: "#eab308", dnd: "#ef4444", offline: "#475569" };
+        const statusLabels = { online: "Çevrimiçi", idle: "Boşta", dnd: "Rahatsız Etmeyin", offline: "Çevrimdışı" };
+        const statusRank = { online: 1, dnd: 2, idle: 3, offline: 4 };
 
         function copyId(id) {
+            playSfx("click");
             navigator.clipboard.writeText(id);
-            showToast(`ID Kopyalandı: ${id}`);
+            showToast(`Kopyalandı: ${id}`);
         }
 
         function setFilter(filter, btn) {
@@ -1454,8 +2011,10 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
 
         // Detay Modalı
         function inspectMember(id) {
+            playSfx("tab");
             const entry = membersState[id];
             const d = entry.data;
+            const prof = MEMBER_PROFILES[id] || { role: "ÜYE" };
             const user = d ? d.discord_user : null;
             const displayName = user ? (user.global_name || user.username) : `Üye #0${entry.order}`;
             const username = user ? `@${user.username}` : id;
@@ -1479,15 +2038,15 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     <img src="${avatarUrl}" style="width:76px; height:76px; border-radius:50%; border:3px solid var(--accent);">
                     <div>
                         <div style="font-size:1.35rem; font-weight:800; color:#fff;">${displayName}</div>
-                        <div style="font-family:'JetBrains Mono', monospace; font-size:0.84rem; color:#7dd3fc;">${username}</div>
+                        <div style="font-family:'JetBrains Mono', monospace; font-size:0.84rem; color:#fca5a5;">${username} • ${prof.role}</div>
                         <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:${statusColors[status]}; margin-top:4px;">● ${statusLabels[status]}</div>
                     </div>
                 </div>
-                <div style="background:rgba(3,7,14,0.75); border:1px solid rgba(56,189,248,0.2); border-radius:14px; padding:14px; font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#cbd5e1; display:flex; flex-direction:column; gap:8px;">
-                    <div><strong style="color:#38bdf8;">Kadro Sırası:</strong> #0${entry.order}</div>
-                    <div><strong style="color:#38bdf8;">Discord ID:</strong> ${id}</div>
-                    <div><strong style="color:#38bdf8;">Aktif Cihaz:</strong> ${platforms.length ? platforms.join(", ") : "Çevrimdışı"}</div>
-                    <div><strong style="color:#38bdf8;">Spotify:</strong> ${d && d.listening_to_spotify ? d.spotify.song + " - " + d.spotify.artist : "Dinlemiyor"}</div>
+                <div style="background:rgba(12,4,6,0.8); border:1px solid rgba(248,113,113,0.22); border-radius:14px; padding:14px; font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#cbd5e1; display:flex; flex-direction:column; gap:8px;">
+                    <div><strong style="color:#ef4444;">Kadro Sırası:</strong> #0${entry.order}</div>
+                    <div><strong style="color:#ef4444;">Discord ID:</strong> ${id}</div>
+                    <div><strong style="color:#ef4444;">Aktif Cihaz:</strong> ${platforms.length ? platforms.join(", ") : "Çevrimdışı"}</div>
+                    <div><strong style="color:#ef4444;">Spotify:</strong> ${d && d.listening_to_spotify ? d.spotify.song + " - " + d.spotify.artist : "Dinlemiyor"}</div>
                 </div>
                 <div style="margin-top:16px; display:flex; gap:10px;">
                     <button class="ctrl-btn" style="flex:1; justify-content:center;" onclick="copyId('${id}')">📋 ID Kopyala</button>
@@ -1533,6 +2092,25 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             document.getElementById("stat-spotify").textContent = spotifyCount;
             document.getElementById("stat-playing").textContent = playingCount;
             document.getElementById("live-ticker").textContent = tickerItems.join("   ///   ");
+            loadDiscordWidget();
+        }
+
+        // 3D Eğimli Kart (Tilt) Dinleyicisi
+        function attachCardTilt(card) {
+            card.addEventListener("mouseenter", () => playSfx("hover"));
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -7;
+                const rotateY = ((x - centerX) / centerX) * 7;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+            });
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+            });
         }
 
         function renderGrid() {
@@ -1560,6 +2138,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             orderedIds.forEach(id => {
                 const entry = membersState[id];
                 const d = entry.data;
+                const prof = MEMBER_PROFILES[id] || { role: "ÜYE" };
 
                 const status = d ? (d.discord_status || "offline") : "offline";
                 const user = d ? d.discord_user : null;
@@ -1571,6 +2150,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 if (query) {
                     const match = displayName.toLowerCase().includes(query) ||
                                   username.toLowerCase().includes(query) ||
+                                  prof.role.toLowerCase().includes(query) ||
                                   id.includes(query);
                     if (!match) return;
                 }
@@ -1599,6 +2179,14 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     customText = `${emoji}${customAct.state}`;
                 }
 
+                // Sosyal Medya Rozet Butonları
+                let badgesHtml = `<div class="social-badges">`;
+                if (prof.steam) badgesHtml += `<a href="${prof.steam}" target="_blank" class="soc-btn steam" onclick="playSfx('click')">🎮 Steam</a>`;
+                if (prof.ig) badgesHtml += `<a href="${prof.ig}" target="_blank" class="soc-btn ig" onclick="playSfx('click')">📸 IG</a>`;
+                if (prof.kick) badgesHtml += `<a href="${prof.kick}" target="_blank" class="soc-btn kick" onclick="playSfx('click')">🟢 Kick</a>`;
+                if (prof.twitch) badgesHtml += `<a href="${prof.twitch}" target="_blank" class="soc-btn twitch" onclick="playSfx('click')">🟣 Twitch</a>`;
+                badgesHtml += `</div>`;
+
                 let activityHtml = `<div class="empty-act">${d ? "Şu an aktif etkinlik yok" : "Veri bekleniyor..."}</div>`;
 
                 if (isSpotify) {
@@ -1621,7 +2209,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 } else if (gameAct) {
                     const elapsed = gameAct.timestamps && gameAct.timestamps.start ? formatElapsed(gameAct.timestamps.start) : "";
                     activityHtml = `
-                        <div class="act-label" style="color: #38bdf8;">
+                        <div class="act-label" style="color: #ef4444;">
                             <span>● OYNUYOR / AKTİF</span>
                             ${elapsed ? `<span style="color:var(--text-sub);">${elapsed}</span>` : ""}
                         </div>
@@ -1643,6 +2231,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     <div class="card-banner">
                         <span class="member-index">#0${entry.order}</span>
                         <span class="platform-badge">${platformText}</span>
+                        <span class="role-tag">${prof.role}</span>
                     </div>
                     <div class="card-content">
                         <div class="avatar-row">
@@ -1657,16 +2246,18 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                             <span class="member-handle">${username}</span>
                             <button class="id-copy-btn" onclick="copyId('${id}')">ID Kopyala</button>
                         </div>
+                        ${badgesHtml}
                         <div class="custom-quote">${customText}</div>
                         <div class="activity-slot">
                             ${activityHtml}
                         </div>
                         <div class="card-actions">
-                            <a href="https://discord.com/users/${id}" target="_blank" class="profile-link">Discord Profili</a>
+                            <a href="https://discord.com/users/${id}" target="_blank" class="profile-link" onclick="playSfx('click')">Discord Profili</a>
                             <button class="inspect-btn" onclick="inspectMember('${id}')" title="Detaylı İncele">🔍</button>
                         </div>
                     </div>
                 `;
+                attachCardTilt(card);
                 grid.appendChild(card);
             });
         }
@@ -1740,7 +2331,10 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             ws.onclose = () => setTimeout(connectLanyard, 3000);
         }
 
+        renderServers();
+        renderBoard();
         renderFeed();
+        loadDiscordWidget();
         renderGrid();
         connectLanyard();
     </script>
