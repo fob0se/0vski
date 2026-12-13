@@ -1120,6 +1120,28 @@
         .oyun-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
         .oyun-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-sub); margin-left: 6px; }
         .oyun-controls .ctrl-btn[aria-pressed="true"] { background: rgba(220, 38, 38, 0.28); border-color: var(--accent-2); color: #fff; }
+        .oyun-controls .ctrl-btn:disabled { opacity: 0.45; cursor: default; }
+        .oyun-stage:focus { outline: none; }
+        .oyun-stage [hidden] { display: none !important; }
+        .oyun-hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; z-index: 2; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #fee2e2; }
+        .oyun-hud > div { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(10, 3, 5, 0.72); border: 1px solid var(--card-border); border-radius: 10px; padding: 6px 12px; }
+        .oyun-hud b { color: #fff; }
+        .oyun-hud b.low { color: #f87171; }
+        #oyun-hearts { color: #ef4444; letter-spacing: 2px; }
+        .oyun-stam { width: 64px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+        .oyun-stam i { display: block; height: 100%; width: 100%; background: #f87171; }
+        .oyun-arrow { display: inline-block; color: #fbbf24; font-size: 1rem; line-height: 1; }
+        .oyun-overlay { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 16px; background: rgba(5, 2, 3, 0.55); }
+        .oyun-card { max-width: 440px; text-align: center; background: rgba(16, 6, 8, 0.92); border: 1px solid var(--card-border); border-radius: 16px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); }
+        .oyun-card h3 { margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 800; color: #fff; }
+        .oyun-card p { margin: 0 0 18px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+        .oyun-big { background: var(--accent); color: #fff; border: 0; border-radius: 12px; min-height: 46px; padding: 0 26px; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 22px var(--accent-glow); }
+        .oyun-big:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        .oyun-joy, .oyun-run { display: none; position: absolute; z-index: 2; }
+        .oyun-stage.touch.playing .oyun-joy, .oyun-stage.touch.playing .oyun-run { display: grid; place-items: center; }
+        .oyun-joy { left: 22px; bottom: 22px; width: 110px; height: 110px; border-radius: 50%; border: 2px solid rgba(248, 113, 113, 0.4); background: rgba(220, 38, 38, 0.08); pointer-events: none; }
+        .oyun-joy i { width: 46px; height: 46px; border-radius: 50%; background: rgba(248, 113, 113, 0.55); }
+        .oyun-run { right: 22px; bottom: 32px; width: 78px; height: 78px; border-radius: 50%; border: 2px solid rgba(248, 113, 113, 0.5); background: rgba(220, 38, 38, 0.35); color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 800; touch-action: none; user-select: none; -webkit-user-select: none; }
     </style>
 </head>
 <body data-theme="default">
@@ -1276,13 +1298,36 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 <input type="text" class="term-input" id="term-input" placeholder="Komut girin (ör: kadro)..." onkeydown="handleTerminal(event)">
             </div>
         </section>
-        <!-- 5. OYUN: ASCII 3D Sahne -->
+        <!-- 5. OYUN: Servi Yolu (ASCII 3D oyun) -->
         <section class="panel-box" id="view-oyun">
             <div class="panel-title">
-                <span>🎮 OYUN // ASCII SERVİ YOLU</span>
-                <span style="font-size:0.72rem; color:var(--text-sub);">Sürükle: kamerayı çevir · Kaydır veya iki parmak: yakınlaş</span>
+                <span>🎮 OYUN // SERVİ YOLU</span>
+                <span style="font-size:0.72rem; color:var(--text-sub);">Altın kristalleri topla, kırmızı gölgelerden kaç</span>
             </div>
-            <div class="oyun-stage" id="oyun-stage"><div class="oyun-status" id="oyun-status"></div></div>
+            <div class="oyun-stage" id="oyun-stage" tabindex="0">
+                <div class="oyun-status" id="oyun-status"></div>
+                <div class="oyun-hud" id="oyun-hud" hidden>
+                    <div>
+                        <span>💎 <b id="oyun-score">0</b></span>
+                        <span>⏱ <b id="oyun-time">90</b></span>
+                        <span id="oyun-hearts">❤❤❤</span>
+                        <span class="oyun-stam" title="Dörtnala gücü"><i id="oyun-stam"></i></span>
+                    </div>
+                    <div>
+                        <span><span class="oyun-arrow" id="oyun-arrow">▲</span> <b id="oyun-far">0 m</b></span>
+                        <span>En iyi <b id="oyun-best">0</b></span>
+                    </div>
+                </div>
+                <div class="oyun-overlay" id="oyun-overlay" hidden>
+                    <div class="oyun-card">
+                        <h3 id="oyun-ov-title">SERVİ YOLU</h3>
+                        <p id="oyun-ov-text"></p>
+                        <button class="oyun-big" id="oyun-ov-btn">▶ Başla</button>
+                    </div>
+                </div>
+                <div class="oyun-joy" id="oyun-joy"><i id="oyun-knob"></i></div>
+                <button class="oyun-run" id="oyun-run">KOŞ</button>
+            </div>
             <div class="oyun-controls">
                 <button class="ctrl-btn" id="oyun-play">⏸ Duraklat</button>
                 <button class="ctrl-btn" id="oyun-ascii" aria-pressed="true">ASCII Efekti</button>
@@ -2026,7 +2071,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             if (view === "terminal") document.getElementById("term-input").focus();
         }
 
-        // ===== OYUN: ASCII 3D Servi Yolu =====
+        // ===== OYUN: Servi Yolu (ASCII 3D oyun) =====
         const asciiGame = (() => {
             const THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
             let api = null, loading = false, wantActive = false;
@@ -2048,7 +2093,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 if (!on || loading) return;
                 loading = true;
                 const status = document.getElementById("oyun-status");
-                status.textContent = "Sahne yükleniyor...";
+                status.textContent = "Oyun yükleniyor...";
                 loadThree().then(() => {
                     api = build();
                     status.textContent = "";
@@ -2061,12 +2106,16 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
 
             function build() {
                 const T = THREE;
-                const box = document.getElementById("oyun-stage");
-                const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                const $ = id => document.getElementById(id);
+                const box = $("oyun-stage");
+                const coarse = matchMedia("(pointer: coarse)").matches;
                 const small = Math.min(innerWidth, innerHeight) < 700;
+                if (coarse) box.classList.add("touch");
 
                 let seed = 7;
                 const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+                const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+                const angDiff = (a, b) => { let d = (a - b) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 
                 const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
                 const PR = Math.min(window.devicePixelRatio || 1, 2);
@@ -2078,16 +2127,16 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 const cv = renderer.domElement;
 
                 const scene = new T.Scene();
-                scene.fog = new T.FogExp2(0x000000, 0.016);
-                const camera = new T.PerspectiveCamera(42, 1, 0.5, 400);
+                scene.fog = new T.FogExp2(0x000000, 0.017);
+                const camera = new T.PerspectiveCamera(45, 1, 0.5, 400);
                 const uTime = { value: 0 };
 
-                // Her malzeme alfa kanalına bir kimlik yazar: 0.25 çimen, 0.5 ağaç, 0.75 yol, 1 atlı
+                // Her malzeme alfa kanalına kimlik yazar: 1 çimen, 2 ağaç, 3 yol, 4 atlı, 5 kristal, 6 gölge
                 function tag(mat, id, extra) {
                     mat.onBeforeCompile = sh => {
                         sh.uniforms.uTime = uTime;
                         if (extra) extra(sh);
-                        sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n gl_FragColor.a = " + id.toFixed(2) + ";");
+                        sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n gl_FragColor.a = " + (id / 7).toFixed(4) + ";");
                     };
                     mat.customProgramCacheKey = () => "ascii" + id + (extra ? "x" : "");
                     return mat;
@@ -2110,7 +2159,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
                     g.setIndex(idx);
                     g.computeVertexNormals();
-                    const m = new T.Mesh(g, tag(new T.MeshLambertMaterial({ color: 0x77736c, side: T.DoubleSide }), 0.75));
+                    const m = new T.Mesh(g, tag(new T.MeshLambertMaterial({ color: 0x77736c, side: T.DoubleSide }), 3));
                     m.receiveShadow = true;
                     scene.add(m);
                 }
@@ -2125,14 +2174,14 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 const dAt = (x, z) => { const i = Math.floor((x - GO) / GS), j = Math.floor((z - GO) / GS); return (i < 0 || j < 0 || i >= GN || j >= GN) ? 99 : dist[j * GN + i]; };
 
                 // Zemin
-                const ground = new T.Mesh(new T.PlaneGeometry(400, 400), tag(new T.MeshLambertMaterial({ color: 0x10251b }), 0.25));
+                const ground = new T.Mesh(new T.PlaneGeometry(400, 400), tag(new T.MeshLambertMaterial({ color: 0x10251b }), 1));
                 ground.rotation.x = -Math.PI / 2;
                 ground.receiveShadow = true;
                 scene.add(ground);
 
-                // Servi ağaçları (ızgara)
-                const spots = [];
-                for (let gx = -49; gx <= 49; gx += 7) for (let gz = -49; gz <= 49; gz += 7) {
+                // Servi ağaçları (ızgara) ve çarpışma noktaları
+                const LIM = 52, spots = [];
+                for (let gx = -53; gx <= 53; gx += 7) for (let gz = -53; gz <= 53; gz += 7) {
                     const x = gx + (rand() - 0.5) * 1.2, z = gz + (rand() - 0.5) * 1.2;
                     if (dAt(x, z) < PW + 1.9) continue;
                     spots.push([x, z]);
@@ -2148,8 +2197,8 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     }
                     tg.computeVertexNormals();
                     const trunkG = new T.CylinderGeometry(0.16, 0.24, 1.2, 7); trunkG.translate(0, 0.6, 0);
-                    const trees = new T.InstancedMesh(tg, tag(new T.MeshStandardMaterial({ color: 0x235c45, roughness: 1 }), 0.5), spots.length);
-                    const trunks = new T.InstancedMesh(trunkG, tag(new T.MeshStandardMaterial({ color: 0x3a2c20, roughness: 1 }), 0.5), spots.length);
+                    const trees = new T.InstancedMesh(tg, tag(new T.MeshStandardMaterial({ color: 0x235c45, roughness: 1 }), 2), spots.length);
+                    const trunks = new T.InstancedMesh(trunkG, tag(new T.MeshStandardMaterial({ color: 0x3a2c20, roughness: 1 }), 2), spots.length);
                     const d = new T.Object3D();
                     spots.forEach(([x, z], i) => {
                         const r = 1.1 + rand() * 0.45, h = 9 + rand() * 4;
@@ -2158,6 +2207,23 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     });
                     for (const m of [trees, trunks]) { m.castShadow = true; m.receiveShadow = true; scene.add(m); }
                 }
+                const treeR = 1.05;
+                function pushOut(o, r) {
+                    for (const [x, z] of spots) {
+                        const dx = o.x - x, dz = o.z - z, d2 = dx * dx + dz * dz, R = treeR + r;
+                        if (d2 < R * R && d2 > 1e-6) { const d = Math.sqrt(d2); o.x = x + dx / d * R; o.z = z + dz / d * R; }
+                    }
+                    o.x = clamp(o.x, -LIM, LIM); o.z = clamp(o.z, -LIM, LIM);
+                }
+                const freeSpot = (minFrom, fx, fz) => {
+                    for (let k = 0; k < 200; k++) {
+                        const x = (Math.random() - 0.5) * 2 * (LIM - 3), z = (Math.random() - 0.5) * 2 * (LIM - 3);
+                        if (Math.hypot(x - fx, z - fz) < minFrom) continue;
+                        if (spots.some(([sx, sz]) => Math.hypot(x - sx, z - sz) < 2.6)) continue;
+                        return [x, z];
+                    }
+                    return [0, 0];
+                };
 
                 // Çimen
                 {
@@ -2165,7 +2231,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     const bp = bg.attributes.position, nr = bg.attributes.normal, cols = [];
                     for (let i = 0; i < bp.count; i++) { const y = bp.getY(i); bp.setX(i, bp.getX(i) * (1 - y * 0.92)); const c = 0.35 + 0.65 * y; cols.push(c, c, c); nr.setXYZ(i, 0, 1, 0); }
                     bg.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
-                    const mat = tag(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), 0.25, sh => {
+                    const mat = tag(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), 1, sh => {
                         sh.vertexShader = sh.vertexShader
                             .replace("#include <common>", "#include <common>\nuniform float uTime;")
                             .replace("#include <begin_vertex>", `#include <begin_vertex>
@@ -2174,12 +2240,12 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     float wv = sin(uTime * 1.6 + wp0.x * 0.35 + wp0.z * 0.22) + 0.5 * sin(uTime * 2.7 + wp0.x * 0.9);
                     transformed.x += wv * hh * 0.18; transformed.z += wv * hh * 0.1;`);
                     });
-                    const GC = small ? 24000 : 50000;
+                    const GC = small ? 26000 : 60000;
                     const grass = new T.InstancedMesh(bg, mat, GC);
                     const d = new T.Object3D(), c = new T.Color();
                     let n = 0, guard = 0;
                     while (n < GC && guard++ < GC * 4) {
-                        const x = (rand() - 0.5) * 96, z = (rand() - 0.5) * 96;
+                        const x = (rand() - 0.5) * 112, z = (rand() - 0.5) * 112;
                         if (dAt(x, z) < PW + 0.2 + rand() * 0.6) continue;
                         d.position.set(x, 0, z); d.rotation.set((rand() - 0.5) * 0.3, rand() * 6.28, 0);
                         const s = 0.55 + rand() * 0.75; d.scale.set(1, s, 1); d.updateMatrix();
@@ -2192,11 +2258,11 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     scene.add(grass);
                 }
 
-                // Atlı
+                // Oyuncu: beyaz atlı
                 const rider = new T.Group(), horse = new T.Group(); rider.add(horse); scene.add(rider);
-                const white = tag(new T.MeshStandardMaterial({ color: 0xeeebe4, roughness: 0.7 }), 1);
-                const grey = tag(new T.MeshStandardMaterial({ color: 0xbab4aa, roughness: 0.8 }), 1);
-                const red = tag(new T.MeshStandardMaterial({ color: 0x9a2424, roughness: 0.8, side: T.DoubleSide }), 1);
+                const white = tag(new T.MeshStandardMaterial({ color: 0xeeebe4, roughness: 0.7 }), 4);
+                const grey = tag(new T.MeshStandardMaterial({ color: 0xbab4aa, roughness: 0.8 }), 4);
+                const red = tag(new T.MeshStandardMaterial({ color: 0x9a2424, roughness: 0.8, side: T.DoubleSide }), 4);
                 const part = (geo, mat, x, y, z, rx = 0, parent = horse) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.x = rx; m.castShadow = true; parent.add(m); return m; };
                 part(new T.SphereGeometry(0.5, 18, 12), white, 0, 1.3, 0).scale.set(0.62, 0.62, 1.2);
                 part(new T.CylinderGeometry(0.17, 0.27, 0.95, 10), white, 0, 1.75, 0.62, 0.62);
@@ -2215,6 +2281,33 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 part(new T.CylinderGeometry(0.025, 0.025, 2.4, 5), grey, 0.3, 2.55, 0.25, 0.12);
                 part(new T.PlaneGeometry(0.45, 0.28), red, 0.3, 3.55, 0.1).rotation.y = Math.PI / 2;
 
+                // Kristaller
+                const crysMat = tag(new T.MeshBasicMaterial({ color: 0xffc84a }), 5);
+                const ringMat = tag(new T.MeshBasicMaterial({ color: 0xffb020, side: T.DoubleSide }), 5);
+                const crystals = [];
+                for (let i = 0; i < 6; i++) {
+                    const g = new T.Group();
+                    const gem = new T.Mesh(new T.OctahedronGeometry(0.6), crysMat); gem.position.y = 1.4; gem.scale.y = 1.5; g.add(gem);
+                    const ring = new T.Mesh(new T.RingGeometry(0.9, 1.25, 24), ringMat); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.06; g.add(ring);
+                    scene.add(g);
+                    crystals.push({ g, gem, x: 0, z: 0, ph: Math.random() * 6 });
+                }
+
+                // Gölgeler (düşmanlar)
+                const shadeMat = tag(new T.MeshBasicMaterial({ color: 0xb3122a }), 6);
+                const headMat = tag(new T.MeshBasicMaterial({ color: 0x3a0610 }), 6);
+                const eyeMat = tag(new T.MeshBasicMaterial({ color: 0xffe0e0 }), 6);
+                const enemies = [];
+                for (let i = 0; i < 8; i++) {
+                    const g = new T.Group();
+                    const robe = new T.Mesh(new T.ConeGeometry(0.75, 2.3, 10, 1, true), shadeMat); robe.position.y = 1.15; robe.castShadow = true; g.add(robe);
+                    const head = new T.Mesh(new T.SphereGeometry(0.38, 12, 10), headMat); head.position.y = 2.35; head.castShadow = true; g.add(head);
+                    for (const s of [-1, 1]) { const e = new T.Mesh(new T.SphereGeometry(0.08, 8, 6), eyeMat); e.position.set(s * 0.14, 2.4, 0.32); g.add(e); }
+                    g.visible = false;
+                    scene.add(g);
+                    enemies.push({ g, x: 0, z: 0, tx: 0, tz: 0, on: false, ph: Math.random() * 6, face: 0 });
+                }
+
                 // Işık
                 scene.add(new T.HemisphereLight(0x5d7a86, 0x0a0f0c, 0.45));
                 const sun = new T.DirectionalLight(0xe2ecff, 1.3);
@@ -2232,23 +2325,25 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     " .':;~+*vx%&$8#@",    // ağaç
                     " .,-:=+coae0OQ8@",    // yol
                     " .:-=+*o0OQ%&#@M",    // atlı
+                    " .:+*oO0$$%&#@@$",    // kristal
+                    " .:-=xX%&#WMWM@#",    // gölge
                     "abcdefghjkmnpqrs",    // gölgedeki harfler
                     "tuvwxyz%$&^*;!?/"
                 ];
-                const rt = new T.WebGLRenderTarget(2, 2, { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat });
+                const rt = new T.WebGLRenderTarget(2, 2, { minFilter: T.NearestFilter, magFilter: T.NearestFilter, format: T.RGBAFormat });
                 const post = new T.ShaderMaterial({
-                    uniforms: { tScene: { value: rt.texture }, tAtlas: { value: null }, uCell: { value: new T.Vector2(8, 12) }, uGrid: { value: new T.Vector2(1, 1) }, uAtlas: { value: new T.Vector2(1, 1) }, uTime: uTime, uGain: { value: 5.0 } },
+                    uniforms: { tScene: { value: rt.texture }, tAtlas: { value: null }, uCell: { value: new T.Vector2(8, 12) }, uGrid: { value: new T.Vector2(1, 1) }, uAtlas: { value: new T.Vector2(1, 1) }, uTime: uTime, uGain: { value: 5.0 }, uHit: { value: 0 } },
                     vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}",
                     fragmentShader: `
-                    uniform sampler2D tScene, tAtlas; uniform vec2 uCell, uGrid, uAtlas; uniform float uTime, uGain;
+                    uniform sampler2D tScene, tAtlas; uniform vec2 uCell, uGrid, uAtlas; uniform float uTime, uGain, uHit;
                     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
                     void main(){
                         vec2 fc = gl_FragCoord.xy;
                         vec2 cell = floor(fc / uCell);
                         vec2 lp = floor(mod(fc, uCell));
                         vec4 s = texture2D(tScene, (cell + 0.5) / uGrid);
-                        vec3 bg = vec3(0.012, 0.018, 0.016);
-                        float id = floor(s.a * 4.0 + 0.5);
+                        vec3 bg = vec3(0.012, 0.018, 0.016) + vec3(0.25, 0.0, 0.02) * uHit;
+                        float id = floor(s.a * 7.0 + 0.5);
                         if (id < 0.5) { gl_FragColor = vec4(bg, 1.0); return; }
                         float lum = dot(s.rgb, vec3(0.3, 0.59, 0.11));
                         float lv = 1.0 - exp(-lum * uGain);
@@ -2261,10 +2356,10 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                         if (lv < 0.13 && id < 3.5 && zone > 0.55 && h > 0.35) {
                             float t = floor(uTime * (0.6 + h * 3.0) + h * 50.0);
                             gi = floor(hash(cell + t * 1.37) * 16.0);
-                            row = 4.0 + step(0.5, hash(cell * 1.7 + t));
+                            row = 6.0 + step(0.5, hash(cell * 1.7 + t));
                             col = vec3(0.2, 0.25, 0.24) * (0.6 + 0.8 * hash(cell + 3.1));
                         }
-                        vec2 a = vec2(gi * uCell.x + lp.x + 0.5, (5.0 - row) * uCell.y + lp.y + 0.5) / uAtlas;
+                        vec2 a = vec2(gi * uCell.x + lp.x + 0.5, (7.0 - row) * uCell.y + lp.y + 0.5) / uAtlas;
                         float m = texture2D(tAtlas, a).r;
                         gl_FragColor = vec4(mix(bg, col, m), 1.0);
                     }`,
@@ -2275,7 +2370,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
 
                 let cellCss = 11, cw = 7, ch = 11, W = 1, H = 1, ascii = true;
                 function buildAtlas() {
-                    const c = document.createElement("canvas"); c.width = 16 * cw; c.height = 6 * ch;
+                    const c = document.createElement("canvas"); c.width = 16 * cw; c.height = RAMPS.length * ch;
                     const g = c.getContext("2d");
                     g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height);
                     g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
@@ -2302,69 +2397,227 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 new ResizeObserver(layout).observe(box);
                 if (document.fonts) document.fonts.load('700 20px "JetBrains Mono"').then(buildAtlas).catch(() => {});
 
-                // Kamera ve kontrol
-                const cam = { az: 0.6, el: 0.95, dist: 30, tAz: 0.6, tEl: 0.95, base: small ? 34 : 30 };
-                const focus = new T.Vector3();
-                const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-                let lastTouch = -1e9, pinch0 = 0, base0 = 0;
+                // ---- Oyun durumu ----
+                const BEST_KEY = "soksunlar_oyun_best";
+                let best = 0;
+                try { best = +localStorage.getItem(BEST_KEY) || 0; } catch (e) {}
+                const P = { x: 0, z: -30, h: Math.PI / 2, speed: 0, stam: 1, hearts: 3, inv: 0, gait: 0 };
+                let state = "menu", score = 0, timeLeft = 90, simT = 0, hitFlash = 0;
+                const sfx = n => { try { if (typeof playSfx === "function") playSfx(n); } catch (e) {} };
+
+                const ui = {
+                    hud: $("oyun-hud"), score: $("oyun-score"), time: $("oyun-time"), hearts: $("oyun-hearts"), stam: $("oyun-stam"),
+                    best: $("oyun-best"), arrow: $("oyun-arrow"), far: $("oyun-far"), ov: $("oyun-overlay"), ovTitle: $("oyun-ov-title"),
+                    ovText: $("oyun-ov-text"), ovBtn: $("oyun-ov-btn"), play: $("oyun-play"), asciiBtn: $("oyun-ascii"), knob: $("oyun-knob"), run: $("oyun-run")
+                };
+                const HELP = coarse
+                    ? "Sol alttaki çubukla atı sür, KOŞ ile dörtnala git. Sağ tarafı sürükleyerek kamerayı çevir."
+                    : "W A S D veya ok tuşları: sür · Shift: dörtnala · P: duraklat · Fareyle sürükle: kamerayı çevir";
+                function overlay(title, text, btn) {
+                    ui.ovTitle.textContent = title; ui.ovText.textContent = text; ui.ovBtn.textContent = btn;
+                    ui.ov.hidden = false;
+                }
+                overlay("SERVİ YOLU", "Servilerin arasındaki altın kristalleri topla, kırmızı gölgelere yakalanma. Her kristal +4 saniye. " + HELP, "▶ Başla");
+                ui.best.textContent = best;
+
+                function placeEnemies(count) {
+                    enemies.forEach((e, i) => {
+                        const was = e.on;
+                        e.on = i < count; e.g.visible = e.on;
+                        if (e.on && !was) { [e.x, e.z] = freeSpot(22, P.x, P.z); [e.tx, e.tz] = freeSpot(0, 0, 0); }
+                    });
+                }
+                function placeCrystal(c) { [c.x, c.z] = freeSpot(12, P.x, P.z); c.g.position.set(c.x, 0, c.z); }
+                function start() {
+                    Object.assign(P, { x: 0, z: -30, h: Math.PI / 2, speed: 0, stam: 1, hearts: 3, inv: 0 });
+                    score = 0; timeLeft = 90;
+                    enemies.forEach(e => { e.on = false; e.g.visible = false; });
+                    placeEnemies(3);
+                    crystals.forEach(placeCrystal);
+                    cam.tAz = P.h + Math.PI;
+                    state = "play"; ui.ov.hidden = true; ui.hud.hidden = false; box.classList.add("playing");
+                    box.focus({ preventScroll: true });
+                    sfx("tab"); syncUi();
+                }
+                function pause() { if (state !== "play") return; state = "paused"; keys.clear(); joy.x = joy.y = 0; overlay("DURAKLATILDI", HELP, "▶ Devam"); box.classList.remove("playing"); syncUi(); }
+                function resume() { if (state !== "paused") return; state = "play"; ui.ov.hidden = true; box.classList.add("playing"); box.focus({ preventScroll: true }); syncUi(); }
+                function gameOver(why) {
+                    state = "over"; keys.clear(); box.classList.remove("playing");
+                    const rec = score > best;
+                    if (rec) { best = score; try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {} ui.best.textContent = best; }
+                    overlay("OYUN BİTTİ", why + " Skorun: " + score + (rec ? " · Yeni rekor!" : " · En iyi: " + best), "↻ Tekrar oyna");
+                    sfx("click"); syncUi();
+                }
+                ui.ovBtn.addEventListener("click", () => { if (state === "paused") resume(); else start(); });
+
+                // ---- Girdi ----
+                const keys = new Set();
+                const joy = { id: null, x: 0, y: 0, sx: 0, sy: 0 };
+                let sprintTouch = false, active = false;
+                const typing = e => { const t = e.target; return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable); };
+                const GAME_KEYS = ["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight", "Space"];
+                window.addEventListener("keydown", e => {
+                    if (!active || typing(e)) return;
+                    if ((e.code === "KeyP" || e.code === "Escape") && (state === "play" || state === "paused")) { e.preventDefault(); state === "play" ? pause() : resume(); return; }
+                    if ((e.code === "Enter" || e.code === "Space") && state !== "play") { e.preventDefault(); state === "paused" ? resume() : start(); return; }
+                    if (state === "play" && GAME_KEYS.includes(e.code)) { e.preventDefault(); keys.add(e.code); }
+                });
+                window.addEventListener("keyup", e => keys.delete(e.code));
+                window.addEventListener("blur", () => keys.clear());
+
+                const cam = { az: P.h + Math.PI, el: 0.82, dist: 18, tAz: P.h + Math.PI, tEl: 0.82, base: small ? 20 : 18 };
+                let lastDrag = -1e9, pinch0 = 0, base0 = 0;
                 const ptrs = new Map();
                 const pd = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-                cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 2) { pinch0 = pd(); base0 = cam.base; } lastTouch = performance.now(); });
+                cv.addEventListener("pointerdown", e => {
+                    cv.setPointerCapture(e.pointerId);
+                    const r = box.getBoundingClientRect();
+                    if (e.pointerType !== "mouse" && state === "play" && joy.id === null && e.clientX < r.left + r.width * 0.45) {
+                        joy.id = e.pointerId; joy.sx = e.clientX; joy.sy = e.clientY; joy.x = joy.y = 0; return;
+                    }
+                    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                    if (ptrs.size === 2) { pinch0 = pd(); base0 = cam.base; }
+                    lastDrag = performance.now();
+                });
                 cv.addEventListener("pointermove", e => {
+                    if (e.pointerId === joy.id) {
+                        let dx = e.clientX - joy.sx, dy = e.clientY - joy.sy; const l = Math.hypot(dx, dy), M = 48;
+                        if (l > M) { dx *= M / l; dy *= M / l; }
+                        joy.x = dx / M; joy.y = dy / M;
+                        ui.knob.style.transform = `translate(${dx}px, ${dy}px)`;
+                        return;
+                    }
                     const p = ptrs.get(e.pointerId); if (!p) return;
                     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-                    if (ptrs.size === 1) { cam.tAz -= dx * 0.006; cam.tEl = clamp(cam.tEl + dy * 0.004, 0.35, 1.45); }
-                    else if (ptrs.size === 2 && pinch0) cam.base = clamp(base0 * pinch0 / Math.max(pd(), 1), 7, 60);
-                    lastTouch = performance.now();
+                    if (ptrs.size === 1) { cam.tAz -= dx * 0.006; cam.tEl = clamp(cam.tEl + dy * 0.004, 0.3, 1.4); }
+                    else if (ptrs.size === 2 && pinch0) cam.base = clamp(base0 * pinch0 / Math.max(pd(), 1), 8, 45);
+                    lastDrag = performance.now();
                 });
-                const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; };
-                cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-                cv.addEventListener("wheel", e => { e.preventDefault(); cam.base = clamp(cam.base * Math.exp(e.deltaY * 0.0012), 7, 60); lastTouch = performance.now(); }, { passive: false });
-
-                // Düğmeler
-                let playing = !reduce, active = false, raf = 0, last = 0, simT = 0, u = 0, gait = 0;
-                const playBtn = document.getElementById("oyun-play");
-                const asciiBtn = document.getElementById("oyun-ascii");
-                const sizeBtns = [...document.querySelectorAll("[data-oyun-cell]")];
-                const syncUi = () => {
-                    playBtn.textContent = playing ? "⏸ Duraklat" : "▶ Oynat";
-                    asciiBtn.setAttribute("aria-pressed", String(ascii));
-                    sizeBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.oyunCell === cellCss)));
+                const up = e => {
+                    if (e.pointerId === joy.id) { joy.id = null; joy.x = joy.y = 0; ui.knob.style.transform = ""; return; }
+                    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0;
                 };
-                playBtn.addEventListener("click", () => { playing = !playing; syncUi(); });
-                asciiBtn.addEventListener("click", () => { ascii = !ascii; syncUi(); });
+                cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+                cv.addEventListener("wheel", e => { e.preventDefault(); cam.base = clamp(cam.base * Math.exp(e.deltaY * 0.0012), 8, 45); }, { passive: false });
+                ui.run.addEventListener("pointerdown", e => { e.preventDefault(); sprintTouch = true; });
+                for (const ev of ["pointerup", "pointercancel", "pointerleave"]) ui.run.addEventListener(ev, () => { sprintTouch = false; });
+
+                // ---- Alt düğmeler ----
+                const sizeBtns = [...document.querySelectorAll("[data-oyun-cell]")];
+                function syncUi() {
+                    ui.play.textContent = state === "paused" ? "▶ Devam" : "⏸ Duraklat";
+                    ui.play.disabled = !(state === "play" || state === "paused");
+                    ui.asciiBtn.setAttribute("aria-pressed", String(ascii));
+                    sizeBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.oyunCell === cellCss)));
+                }
+                ui.play.addEventListener("click", () => { state === "play" ? pause() : resume(); });
+                ui.asciiBtn.addEventListener("click", () => { ascii = !ascii; syncUi(); });
                 sizeBtns.forEach(b => b.addEventListener("click", () => { cellCss = +b.dataset.oyunCell; layout(); syncUi(); }));
-                const fsBtn = document.getElementById("oyun-fs");
+                const fsBtn = $("oyun-fs");
                 if (!box.requestFullscreen) fsBtn.style.display = "none";
                 fsBtn.addEventListener("click", () => {
                     try { document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen().catch(() => {}); } catch (e) {}
                 });
                 syncUi();
 
-                const len = curve.getLength(), speed = 2.2;
-                const p = new T.Vector3(), tg = new T.Vector3();
+                // ---- Döngü ----
+                const focus = new T.Vector3(P.x, 1.2, P.z);
+                let raf = 0, last = 0, shown = { s: -1, t: -1, h: -1, st: -1 };
+                function step(dt) {
+                    // Sürüş (tank kontrolü: ileri / geri, sağa / sola dön)
+                    let fwd = 0, turn = 0;
+                    if (keys.has("KeyW") || keys.has("ArrowUp")) fwd += 1;
+                    if (keys.has("KeyS") || keys.has("ArrowDown")) fwd -= 1;
+                    if (keys.has("KeyA") || keys.has("ArrowLeft")) turn += 1;
+                    if (keys.has("KeyD") || keys.has("ArrowRight")) turn -= 1;
+                    if (joy.id !== null) { fwd = clamp(fwd - joy.y * 1.2, -1, 1); turn = clamp(turn - joy.x * 1.2, -1, 1); }
+                    const wantRun = (keys.has("ShiftLeft") || keys.has("ShiftRight") || keys.has("Space") || sprintTouch) && fwd > 0;
+                    const running = wantRun && P.stam > 0.02;
+                    P.stam = clamp(P.stam + (running ? -0.32 : 0.18) * dt, 0, 1);
+                    const target = fwd > 0 ? fwd * (running ? 11.5 : 6.5) : fwd * 2.8;
+                    P.speed += (target - P.speed) * Math.min(1, dt * 4);
+                    P.h += turn * dt * (2.2 + Math.abs(P.speed) * 0.05);
+                    P.x += Math.sin(P.h) * P.speed * dt; P.z += Math.cos(P.h) * P.speed * dt;
+                    pushOut(P, 0.7);
+
+                    timeLeft -= dt;
+                    P.inv = Math.max(0, P.inv - dt);
+
+                    // Kristaller
+                    for (const c of crystals) {
+                        if (Math.hypot(P.x - c.x, P.z - c.z) < 1.9) {
+                            score++; timeLeft += 4; sfx("click"); placeCrystal(c);
+                            placeEnemies(Math.min(8, 3 + Math.floor(score / 4)));
+                        }
+                    }
+
+                    // Gölgeler
+                    const lvl = Math.floor(score / 4);
+                    for (const e of enemies) {
+                        if (!e.on) continue;
+                        const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz);
+                        let vx, vz, sp;
+                        if (d < 17) { vx = dx / d; vz = dz / d; sp = Math.min(9, 5 + lvl * 0.35); }
+                        else {
+                            let tx = e.tx - e.x, tz = e.tz - e.z, td = Math.hypot(tx, tz);
+                            if (td < 2) { [e.tx, e.tz] = freeSpot(0, 0, 0); tx = e.tx - e.x; tz = e.tz - e.z; td = Math.hypot(tx, tz); }
+                            vx = tx / td; vz = tz / td; sp = 2.6;
+                        }
+                        e.x += vx * sp * dt; e.z += vz * sp * dt;
+                        pushOut(e, 0.6);
+                        e.face = Math.atan2(vx, vz);
+                        if (d < 1.5 && P.inv <= 0) {
+                            P.hearts--; P.inv = 1.6; hitFlash = 1; sfx("click");
+                            e.x -= vx * 7; e.z -= vz * 7; pushOut(e, 0.6);
+                            if (P.hearts <= 0) { gameOver("Gölgeler seni yakaladı."); return; }
+                        }
+                    }
+                    if (timeLeft <= 0) { timeLeft = 0; gameOver("Süre doldu."); }
+                }
+
                 function frame(now) {
                     raf = active ? requestAnimationFrame(frame) : 0;
                     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-                    const sdt = playing ? dt : 0;
-                    simT += sdt; uTime.value = simT;
+                    const live = state === "play";
+                    if (state !== "paused") { simT += dt; uTime.value = simT; }
+                    if (live) step(dt); else if (state !== "paused") P.speed *= 0.9;
 
-                    u = (u + sdt * speed / len) % 1;
-                    curve.getPointAt(u, p); curve.getTangentAt(u, tg);
-                    rider.position.copy(p); rider.rotation.y = Math.atan2(tg.x, tg.z);
-                    gait += sdt * speed * 2.4;
-                    legs.forEach(([g, ph]) => g.rotation.x = Math.sin(gait + ph) * 0.55);
-                    horse.position.y = Math.abs(Math.sin(gait)) * 0.06;
+                    // Atlı görünümü
+                    rider.position.set(P.x, 0, P.z); rider.rotation.y = P.h;
+                    if (state !== "paused") P.gait += dt * (1 + Math.abs(P.speed) * 1.1);
+                    const amp = Math.min(1, Math.abs(P.speed) / 3) * 0.6;
+                    legs.forEach(([g, ph]) => g.rotation.x = Math.sin(P.gait * 2 + ph) * amp);
+                    horse.position.y = Math.abs(Math.sin(P.gait * 2)) * 0.07 * Math.min(1, Math.abs(P.speed) / 3);
+                    rider.visible = !(P.inv > 0 && Math.floor(P.inv * 10) % 2 === 0);
 
-                    if (playing && now - lastTouch > 4000) cam.tAz += sdt * 0.05;
-                    const auto = playing && now - lastTouch > 4000 ? 1 + 0.22 * Math.sin(simT * 0.06) : 1;
-                    const k = Math.min(1, dt * 4);
-                    cam.az += (cam.tAz - cam.az) * k; cam.el += (cam.tEl - cam.el) * k;
-                    cam.dist += (cam.base * auto - cam.dist) * k;
-                    focus.lerp(p.clone().setY(1.2), Math.min(1, dt * 3 + (focus.lengthSq() === 0 ? 1 : 0)));
+                    for (const c of crystals) { c.gem.rotation.y = simT * 1.8 + c.ph; c.gem.position.y = 1.4 + Math.sin(simT * 2.5 + c.ph) * 0.25; }
+                    for (const e of enemies) if (e.on) { e.g.position.set(e.x, 0.15 + Math.sin(simT * 2.2 + e.ph) * 0.15, e.z); e.g.rotation.y = e.face; }
+
+                    // Kamera
+                    const dragging = now - lastDrag < 1800;
+                    if (state === "menu") cam.tAz += dt * 0.12;
+                    else if (live && !dragging) cam.tAz += angDiff(P.h + Math.PI, cam.tAz) * Math.min(1, dt * 1.6);
+                    const k = Math.min(1, dt * 5);
+                    cam.az += angDiff(cam.tAz, cam.az) * k; cam.el += (cam.tEl - cam.el) * k;
+                    cam.dist += (cam.base - cam.dist) * k;
+                    focus.x += (P.x - focus.x) * Math.min(1, dt * 6); focus.z += (P.z - focus.z) * Math.min(1, dt * 6); focus.y = 1.4;
                     camera.position.set(focus.x + Math.cos(cam.el) * Math.sin(cam.az) * cam.dist, focus.y + Math.sin(cam.el) * cam.dist, focus.z + Math.cos(cam.el) * Math.cos(cam.az) * cam.dist);
                     camera.lookAt(focus);
                     sun.target.position.copy(focus); sun.position.copy(focus).add(sunOff);
+
+                    // HUD
+                    if (state !== "menu") {
+                        if (shown.s !== score) { shown.s = score; ui.score.textContent = score; }
+                        const tl = Math.ceil(timeLeft); if (shown.t !== tl) { shown.t = tl; ui.time.textContent = tl; ui.time.classList.toggle("low", tl <= 10); }
+                        if (shown.h !== P.hearts) { shown.h = P.hearts; ui.hearts.textContent = "❤".repeat(Math.max(0, P.hearts)) + "♡".repeat(Math.max(0, 3 - P.hearts)); }
+                        const st = Math.round(P.stam * 100); if (shown.st !== st) { shown.st = st; ui.stam.style.width = st + "%"; }
+                        let nd = 1e9, na = 0;
+                        for (const c of crystals) { const d = Math.hypot(c.x - P.x, c.z - P.z); if (d < nd) { nd = d; na = Math.atan2(c.x - P.x, c.z - P.z); } }
+                        ui.arrow.style.transform = `rotate(${(cam.az + Math.PI - na)}rad)`;
+                        ui.far.textContent = Math.round(nd) + " m";
+                    }
+                    hitFlash = Math.max(0, hitFlash - dt * 2.5);
+                    post.uniforms.uHit.value = hitFlash;
 
                     if (ascii) {
                         const g = post.uniforms.uGrid.value;
@@ -2385,7 +2638,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     setActive(on) {
                         active = on;
                         if (on && !raf) { layout(); last = 0; raf = requestAnimationFrame(frame); }
-                        if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+                        if (!on) { pause(); keys.clear(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
                     }
                 };
             }
