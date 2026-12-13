@@ -1111,6 +1111,15 @@
             color: #ef4444;
             font-weight: 700;
         }
+        /* OYUN sekmesi: ASCII 3D sahne */
+        .oyun-stage { position: relative; height: min(72vh, 660px); min-height: 340px; border-radius: 16px; overflow: hidden; background: #030504; border: 1px solid var(--card-border); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8); }
+        .oyun-stage:fullscreen { height: 100%; border-radius: 0; border: 0; }
+        .oyun-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+        .oyun-canvas:active { cursor: grabbing; }
+        .oyun-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--text-sub); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; pointer-events: none; z-index: 1; }
+        .oyun-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+        .oyun-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-sub); margin-left: 6px; }
+        .oyun-controls .ctrl-btn[aria-pressed="true"] { background: rgba(220, 38, 38, 0.28); border-color: var(--accent-2); color: #fff; }
     </style>
 </head>
 <body data-theme="default">
@@ -1189,6 +1198,7 @@
             <button class="view-tab" id="tab-board" onclick="playSfx('tab'); switchView('board')">📌 Duyuru Duvarı</button>
             <button class="view-tab" id="tab-feed" onclick="playSfx('tab'); switchView('feed')">📡 Canlı Akış</button>
             <button class="view-tab" id="tab-terminal" onclick="playSfx('tab'); switchView('terminal')">💻 Terminal</button>
+            <button class="view-tab" id="tab-oyun" onclick="playSfx('tab'); switchView('oyun')">🎮 OYUN</button>
         </div>
 
         <!-- 1. Kadro Görünümü -->
@@ -1264,6 +1274,23 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             <div class="term-input-row">
                 <span class="term-prompt">root@soksunlar:~$</span>
                 <input type="text" class="term-input" id="term-input" placeholder="Komut girin (ör: kadro)..." onkeydown="handleTerminal(event)">
+            </div>
+        </section>
+        <!-- 5. OYUN: ASCII 3D Sahne -->
+        <section class="panel-box" id="view-oyun">
+            <div class="panel-title">
+                <span>🎮 OYUN // ASCII SERVİ YOLU</span>
+                <span style="font-size:0.72rem; color:var(--text-sub);">Sürükle: kamerayı çevir · Kaydır veya iki parmak: yakınlaş</span>
+            </div>
+            <div class="oyun-stage" id="oyun-stage"><div class="oyun-status" id="oyun-status"></div></div>
+            <div class="oyun-controls">
+                <button class="ctrl-btn" id="oyun-play">⏸ Duraklat</button>
+                <button class="ctrl-btn" id="oyun-ascii" aria-pressed="true">ASCII Efekti</button>
+                <span class="oyun-label">Karakter:</span>
+                <button class="ctrl-btn" data-oyun-cell="8">İnce</button>
+                <button class="ctrl-btn" data-oyun-cell="11">Orta</button>
+                <button class="ctrl-btn" data-oyun-cell="15">Kalın</button>
+                <button class="ctrl-btn" id="oyun-fs">⛶ Tam Ekran</button>
             </div>
         </section>
     </main>
@@ -1982,7 +2009,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
 
         // Sekme Değiştirme
         function switchView(view) {
-            const views = ["squad", "spotify", "board", "feed", "terminal"];
+            const views = ["squad", "spotify", "board", "feed", "terminal", "oyun"];
             views.forEach(v => {
                 const tab = document.getElementById("tab-" + v);
                 if (tab) tab.classList.toggle("active", v === view);
@@ -1993,9 +2020,378 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             document.getElementById("view-board").classList.toggle("active", view === "board");
             document.getElementById("view-feed").classList.toggle("active", view === "feed");
             document.getElementById("view-terminal").classList.toggle("active", view === "terminal");
+            document.getElementById("view-oyun").classList.toggle("active", view === "oyun");
+            asciiGame.setActive(view === "oyun");
 
             if (view === "terminal") document.getElementById("term-input").focus();
         }
+
+        // ===== OYUN: ASCII 3D Servi Yolu =====
+        const asciiGame = (() => {
+            const THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+            let api = null, loading = false, wantActive = false;
+
+            function loadThree() {
+                return new Promise((res, rej) => {
+                    if (window.THREE) return res();
+                    const s = document.createElement("script");
+                    s.src = THREE_URL;
+                    s.onload = res;
+                    s.onerror = rej;
+                    document.head.appendChild(s);
+                });
+            }
+
+            function setActive(on) {
+                wantActive = on;
+                if (api) return api.setActive(on);
+                if (!on || loading) return;
+                loading = true;
+                const status = document.getElementById("oyun-status");
+                status.textContent = "Sahne yükleniyor...";
+                loadThree().then(() => {
+                    api = build();
+                    status.textContent = "";
+                    api.setActive(wantActive);
+                }).catch(() => {
+                    status.textContent = "3D kütüphanesi yüklenemedi. İnternet bağlantını kontrol edip sekmeyi yeniden aç.";
+                    loading = false;
+                });
+            }
+
+            function build() {
+                const T = THREE;
+                const box = document.getElementById("oyun-stage");
+                const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                const small = Math.min(innerWidth, innerHeight) < 700;
+
+                let seed = 7;
+                const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+                const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+                const PR = Math.min(window.devicePixelRatio || 1, 2);
+                renderer.setPixelRatio(PR);
+                renderer.shadowMap.enabled = true;
+                renderer.shadowMap.type = T.PCFSoftShadowMap;
+                renderer.domElement.className = "oyun-canvas";
+                box.prepend(renderer.domElement);
+                const cv = renderer.domElement;
+
+                const scene = new T.Scene();
+                scene.fog = new T.FogExp2(0x000000, 0.016);
+                const camera = new T.PerspectiveCamera(42, 1, 0.5, 400);
+                const uTime = { value: 0 };
+
+                // Her malzeme alfa kanalına bir kimlik yazar: 0.25 çimen, 0.5 ağaç, 0.75 yol, 1 atlı
+                function tag(mat, id, extra) {
+                    mat.onBeforeCompile = sh => {
+                        sh.uniforms.uTime = uTime;
+                        if (extra) extra(sh);
+                        sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n gl_FragColor.a = " + id.toFixed(2) + ";");
+                    };
+                    mat.customProgramCacheKey = () => "ascii" + id + (extra ? "x" : "");
+                    return mat;
+                }
+
+                // Yol
+                const ctrl = [[0,-30],[20,-26],[31,-8],[24,14],[8,28],[-14,24],[-31,10],[-28,-14],[-14,-27]].map(([x, z]) => new T.Vector3(x, 0, z));
+                const curve = new T.CatmullRomCurve3(ctrl, true, "centripetal");
+                const PW = 1.7, N = 600;
+                const pts = curve.getSpacedPoints(N);
+                {
+                    const pos = [], idx = [];
+                    for (let i = 0; i <= N; i++) {
+                        const p = pts[i], t = curve.getTangentAt((i % N) / N);
+                        const w = PW * (1 + 0.12 * Math.sin(i * 0.37));
+                        pos.push(p.x - t.z * w, 0.03, p.z + t.x * w, p.x + t.z * w, 0.03, p.z - t.x * w);
+                        if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+                    }
+                    const g = new T.BufferGeometry();
+                    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+                    g.setIndex(idx);
+                    g.computeVertexNormals();
+                    const m = new T.Mesh(g, tag(new T.MeshLambertMaterial({ color: 0x77736c, side: T.DoubleSide }), 0.75));
+                    m.receiveShadow = true;
+                    scene.add(m);
+                }
+
+                // Yola uzaklık ızgarası
+                const GS = 0.5, GN = 240, GO = -60, dist = new Float32Array(GN * GN);
+                for (let j = 0; j < GN; j++) for (let i = 0; i < GN; i++) {
+                    const x = GO + (i + 0.5) * GS, z = GO + (j + 0.5) * GS; let m = 1e9;
+                    for (let k = 0; k < N; k += 2) { const dx = x - pts[k].x, dz = z - pts[k].z, d = dx * dx + dz * dz; if (d < m) m = d; }
+                    dist[j * GN + i] = Math.sqrt(m);
+                }
+                const dAt = (x, z) => { const i = Math.floor((x - GO) / GS), j = Math.floor((z - GO) / GS); return (i < 0 || j < 0 || i >= GN || j >= GN) ? 99 : dist[j * GN + i]; };
+
+                // Zemin
+                const ground = new T.Mesh(new T.PlaneGeometry(400, 400), tag(new T.MeshLambertMaterial({ color: 0x10251b }), 0.25));
+                ground.rotation.x = -Math.PI / 2;
+                ground.receiveShadow = true;
+                scene.add(ground);
+
+                // Servi ağaçları (ızgara)
+                const spots = [];
+                for (let gx = -49; gx <= 49; gx += 7) for (let gz = -49; gz <= 49; gz += 7) {
+                    const x = gx + (rand() - 0.5) * 1.2, z = gz + (rand() - 0.5) * 1.2;
+                    if (dAt(x, z) < PW + 1.9) continue;
+                    spots.push([x, z]);
+                }
+                {
+                    const prof = [], S = 28;
+                    for (let i = 0; i <= S; i++) { const y = i / S; const r = i === S ? 0.001 : Math.pow(1 - y, 0.8) * (0.45 + 0.55 * Math.min(1, y / 0.22)); prof.push(new T.Vector2(Math.max(r, 0.001), y)); }
+                    const tg = new T.LatheGeometry(prof, 18), p = tg.attributes.position;
+                    for (let i = 0; i < p.count; i++) {
+                        const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x);
+                        const k = 1 + 0.13 * Math.sin(a * 5 + y * 31) * Math.sin(a * 3 - y * 19) + 0.07 * Math.sin(y * 57 + a * 2);
+                        p.setX(i, x * k); p.setZ(i, z * k);
+                    }
+                    tg.computeVertexNormals();
+                    const trunkG = new T.CylinderGeometry(0.16, 0.24, 1.2, 7); trunkG.translate(0, 0.6, 0);
+                    const trees = new T.InstancedMesh(tg, tag(new T.MeshStandardMaterial({ color: 0x235c45, roughness: 1 }), 0.5), spots.length);
+                    const trunks = new T.InstancedMesh(trunkG, tag(new T.MeshStandardMaterial({ color: 0x3a2c20, roughness: 1 }), 0.5), spots.length);
+                    const d = new T.Object3D();
+                    spots.forEach(([x, z], i) => {
+                        const r = 1.1 + rand() * 0.45, h = 9 + rand() * 4;
+                        d.position.set(x, 0.55, z); d.rotation.set(0, rand() * 6.28, 0); d.scale.set(r, h, r); d.updateMatrix(); trees.setMatrixAt(i, d.matrix);
+                        d.position.set(x, 0, z); d.scale.set(1, 1, 1); d.updateMatrix(); trunks.setMatrixAt(i, d.matrix);
+                    });
+                    for (const m of [trees, trunks]) { m.castShadow = true; m.receiveShadow = true; scene.add(m); }
+                }
+
+                // Çimen
+                {
+                    const bg = new T.PlaneGeometry(0.09, 1, 1, 4); bg.translate(0, 0.5, 0);
+                    const bp = bg.attributes.position, nr = bg.attributes.normal, cols = [];
+                    for (let i = 0; i < bp.count; i++) { const y = bp.getY(i); bp.setX(i, bp.getX(i) * (1 - y * 0.92)); const c = 0.35 + 0.65 * y; cols.push(c, c, c); nr.setXYZ(i, 0, 1, 0); }
+                    bg.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
+                    const mat = tag(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), 0.25, sh => {
+                        sh.vertexShader = sh.vertexShader
+                            .replace("#include <common>", "#include <common>\nuniform float uTime;")
+                            .replace("#include <begin_vertex>", `#include <begin_vertex>
+                    vec4 wp0 = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+                    float hh = position.y * position.y;
+                    float wv = sin(uTime * 1.6 + wp0.x * 0.35 + wp0.z * 0.22) + 0.5 * sin(uTime * 2.7 + wp0.x * 0.9);
+                    transformed.x += wv * hh * 0.18; transformed.z += wv * hh * 0.1;`);
+                    });
+                    const GC = small ? 24000 : 50000;
+                    const grass = new T.InstancedMesh(bg, mat, GC);
+                    const d = new T.Object3D(), c = new T.Color();
+                    let n = 0, guard = 0;
+                    while (n < GC && guard++ < GC * 4) {
+                        const x = (rand() - 0.5) * 96, z = (rand() - 0.5) * 96;
+                        if (dAt(x, z) < PW + 0.2 + rand() * 0.6) continue;
+                        d.position.set(x, 0, z); d.rotation.set((rand() - 0.5) * 0.3, rand() * 6.28, 0);
+                        const s = 0.55 + rand() * 0.75; d.scale.set(1, s, 1); d.updateMatrix();
+                        grass.setMatrixAt(n, d.matrix);
+                        c.setHSL(0.41 + rand() * 0.06, 0.45 + rand() * 0.2, 0.26 + rand() * 0.16); grass.setColorAt(n, c);
+                        n++;
+                    }
+                    grass.count = n;
+                    grass.receiveShadow = true;
+                    scene.add(grass);
+                }
+
+                // Atlı
+                const rider = new T.Group(), horse = new T.Group(); rider.add(horse); scene.add(rider);
+                const white = tag(new T.MeshStandardMaterial({ color: 0xeeebe4, roughness: 0.7 }), 1);
+                const grey = tag(new T.MeshStandardMaterial({ color: 0xbab4aa, roughness: 0.8 }), 1);
+                const red = tag(new T.MeshStandardMaterial({ color: 0x9a2424, roughness: 0.8, side: T.DoubleSide }), 1);
+                const part = (geo, mat, x, y, z, rx = 0, parent = horse) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.x = rx; m.castShadow = true; parent.add(m); return m; };
+                part(new T.SphereGeometry(0.5, 18, 12), white, 0, 1.3, 0).scale.set(0.62, 0.62, 1.2);
+                part(new T.CylinderGeometry(0.17, 0.27, 0.95, 10), white, 0, 1.75, 0.62, 0.62);
+                part(new T.BoxGeometry(0.24, 0.26, 0.62), white, 0, 2.12, 0.98, 0.55);
+                part(new T.CylinderGeometry(0.03, 0.1, 0.8, 6), white, 0, 1.1, -0.73, 0.32);
+                const legs = [[0.2, 0.55, 0], [-0.2, 0.55, Math.PI], [0.2, -0.55, Math.PI], [-0.2, -0.55, 0]].map(([x, z, ph]) => {
+                    const g = new T.Group(); g.position.set(x, 1.08, z); horse.add(g);
+                    part(new T.CylinderGeometry(0.075, 0.06, 1.08, 8), white, 0, -0.54, 0, 0, g);
+                    return [g, ph];
+                });
+                part(new T.CylinderGeometry(0.17, 0.23, 0.62, 10), grey, 0, 2.05, 0.05);
+                part(new T.SphereGeometry(0.14, 12, 10), grey, 0, 2.5, 0.08);
+                part(new T.ConeGeometry(0.4, 0.9, 12, 1, true), red, 0, 1.98, -0.1);
+                part(new T.BoxGeometry(0.1, 0.5, 0.16), grey, 0.3, 1.66, 0.1);
+                part(new T.BoxGeometry(0.1, 0.5, 0.16), grey, -0.3, 1.66, 0.1);
+                part(new T.CylinderGeometry(0.025, 0.025, 2.4, 5), grey, 0.3, 2.55, 0.25, 0.12);
+                part(new T.PlaneGeometry(0.45, 0.28), red, 0.3, 3.55, 0.1).rotation.y = Math.PI / 2;
+
+                // Işık
+                scene.add(new T.HemisphereLight(0x5d7a86, 0x0a0f0c, 0.45));
+                const sun = new T.DirectionalLight(0xe2ecff, 1.3);
+                const sunOff = new T.Vector3(-34, 21, -18);
+                sun.castShadow = true;
+                sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+                Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 140 });
+                sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+                sun.shadow.camera.updateProjectionMatrix();
+                scene.add(sun, sun.target);
+
+                // ASCII geçişi
+                const RAMPS = [
+                    " .,`':;i!l|/\\jI|",   // çimen
+                    " .':;~+*vx%&$8#@",    // ağaç
+                    " .,-:=+coae0OQ8@",    // yol
+                    " .:-=+*o0OQ%&#@M",    // atlı
+                    "abcdefghjkmnpqrs",    // gölgedeki harfler
+                    "tuvwxyz%$&^*;!?/"
+                ];
+                const rt = new T.WebGLRenderTarget(2, 2, { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat });
+                const post = new T.ShaderMaterial({
+                    uniforms: { tScene: { value: rt.texture }, tAtlas: { value: null }, uCell: { value: new T.Vector2(8, 12) }, uGrid: { value: new T.Vector2(1, 1) }, uAtlas: { value: new T.Vector2(1, 1) }, uTime: uTime, uGain: { value: 5.0 } },
+                    vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}",
+                    fragmentShader: `
+                    uniform sampler2D tScene, tAtlas; uniform vec2 uCell, uGrid, uAtlas; uniform float uTime, uGain;
+                    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+                    void main(){
+                        vec2 fc = gl_FragCoord.xy;
+                        vec2 cell = floor(fc / uCell);
+                        vec2 lp = floor(mod(fc, uCell));
+                        vec4 s = texture2D(tScene, (cell + 0.5) / uGrid);
+                        vec3 bg = vec3(0.012, 0.018, 0.016);
+                        float id = floor(s.a * 4.0 + 0.5);
+                        if (id < 0.5) { gl_FragColor = vec4(bg, 1.0); return; }
+                        float lum = dot(s.rgb, vec3(0.3, 0.59, 0.11));
+                        float lv = 1.0 - exp(-lum * uGain);
+                        float h = hash(cell);
+                        float row = id - 1.0;
+                        float gi = clamp(floor(lv * 15.0 + (h - 0.5) * 1.6 + 0.5), 0.0, 15.0);
+                        vec3 mx = s.rgb / max(max(s.r, max(s.g, s.b)), 1e-4);
+                        vec3 col = mx * (0.1 + 1.1 * lv);
+                        float zone = hash(floor(cell / vec2(5.0, 9.0)) + 0.37);
+                        if (lv < 0.13 && id < 3.5 && zone > 0.55 && h > 0.35) {
+                            float t = floor(uTime * (0.6 + h * 3.0) + h * 50.0);
+                            gi = floor(hash(cell + t * 1.37) * 16.0);
+                            row = 4.0 + step(0.5, hash(cell * 1.7 + t));
+                            col = vec3(0.2, 0.25, 0.24) * (0.6 + 0.8 * hash(cell + 3.1));
+                        }
+                        vec2 a = vec2(gi * uCell.x + lp.x + 0.5, (5.0 - row) * uCell.y + lp.y + 0.5) / uAtlas;
+                        float m = texture2D(tAtlas, a).r;
+                        gl_FragColor = vec4(mix(bg, col, m), 1.0);
+                    }`,
+                    depthTest: false, depthWrite: false
+                });
+                const postScene = new T.Scene(), postCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+                postScene.add(new T.Mesh(new T.PlaneGeometry(2, 2), post));
+
+                let cellCss = 11, cw = 7, ch = 11, W = 1, H = 1, ascii = true;
+                function buildAtlas() {
+                    const c = document.createElement("canvas"); c.width = 16 * cw; c.height = 6 * ch;
+                    const g = c.getContext("2d");
+                    g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height);
+                    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+                    g.font = `700 ${Math.round(ch * 0.9)}px "JetBrains Mono", ui-monospace, monospace`;
+                    RAMPS.forEach((r, ri) => [...r].forEach((chr, ci) => g.fillText(chr, ci * cw + cw / 2, ri * ch + ch * 0.55)));
+                    const tex = new T.CanvasTexture(c);
+                    tex.minFilter = tex.magFilter = T.NearestFilter; tex.generateMipmaps = false;
+                    if (post.uniforms.tAtlas.value) post.uniforms.tAtlas.value.dispose();
+                    post.uniforms.tAtlas.value = tex;
+                    post.uniforms.uAtlas.value.set(c.width, c.height);
+                }
+                function layout() {
+                    const r = box.getBoundingClientRect();
+                    if (r.width < 2 || r.height < 2) return;
+                    renderer.setSize(r.width, r.height, false);
+                    W = Math.round(r.width * PR); H = Math.round(r.height * PR);
+                    ch = Math.max(6, Math.round(cellCss * PR)); cw = Math.max(4, Math.round(ch * 0.62));
+                    const cols = Math.ceil(W / cw), rows = Math.ceil(H / ch);
+                    rt.setSize(cols * 2, rows * 2);
+                    post.uniforms.uCell.value.set(cw, ch);
+                    post.uniforms.uGrid.value.set(cols, rows);
+                    buildAtlas();
+                }
+                new ResizeObserver(layout).observe(box);
+                if (document.fonts) document.fonts.load('700 20px "JetBrains Mono"').then(buildAtlas).catch(() => {});
+
+                // Kamera ve kontrol
+                const cam = { az: 0.6, el: 0.95, dist: 30, tAz: 0.6, tEl: 0.95, base: small ? 34 : 30 };
+                const focus = new T.Vector3();
+                const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+                let lastTouch = -1e9, pinch0 = 0, base0 = 0;
+                const ptrs = new Map();
+                const pd = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+                cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 2) { pinch0 = pd(); base0 = cam.base; } lastTouch = performance.now(); });
+                cv.addEventListener("pointermove", e => {
+                    const p = ptrs.get(e.pointerId); if (!p) return;
+                    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+                    if (ptrs.size === 1) { cam.tAz -= dx * 0.006; cam.tEl = clamp(cam.tEl + dy * 0.004, 0.35, 1.45); }
+                    else if (ptrs.size === 2 && pinch0) cam.base = clamp(base0 * pinch0 / Math.max(pd(), 1), 7, 60);
+                    lastTouch = performance.now();
+                });
+                const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; };
+                cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+                cv.addEventListener("wheel", e => { e.preventDefault(); cam.base = clamp(cam.base * Math.exp(e.deltaY * 0.0012), 7, 60); lastTouch = performance.now(); }, { passive: false });
+
+                // Düğmeler
+                let playing = !reduce, active = false, raf = 0, last = 0, simT = 0, u = 0, gait = 0;
+                const playBtn = document.getElementById("oyun-play");
+                const asciiBtn = document.getElementById("oyun-ascii");
+                const sizeBtns = [...document.querySelectorAll("[data-oyun-cell]")];
+                const syncUi = () => {
+                    playBtn.textContent = playing ? "⏸ Duraklat" : "▶ Oynat";
+                    asciiBtn.setAttribute("aria-pressed", String(ascii));
+                    sizeBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.oyunCell === cellCss)));
+                };
+                playBtn.addEventListener("click", () => { playing = !playing; syncUi(); });
+                asciiBtn.addEventListener("click", () => { ascii = !ascii; syncUi(); });
+                sizeBtns.forEach(b => b.addEventListener("click", () => { cellCss = +b.dataset.oyunCell; layout(); syncUi(); }));
+                const fsBtn = document.getElementById("oyun-fs");
+                if (!box.requestFullscreen) fsBtn.style.display = "none";
+                fsBtn.addEventListener("click", () => {
+                    try { document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen().catch(() => {}); } catch (e) {}
+                });
+                syncUi();
+
+                const len = curve.getLength(), speed = 2.2;
+                const p = new T.Vector3(), tg = new T.Vector3();
+                function frame(now) {
+                    raf = active ? requestAnimationFrame(frame) : 0;
+                    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+                    const sdt = playing ? dt : 0;
+                    simT += sdt; uTime.value = simT;
+
+                    u = (u + sdt * speed / len) % 1;
+                    curve.getPointAt(u, p); curve.getTangentAt(u, tg);
+                    rider.position.copy(p); rider.rotation.y = Math.atan2(tg.x, tg.z);
+                    gait += sdt * speed * 2.4;
+                    legs.forEach(([g, ph]) => g.rotation.x = Math.sin(gait + ph) * 0.55);
+                    horse.position.y = Math.abs(Math.sin(gait)) * 0.06;
+
+                    if (playing && now - lastTouch > 4000) cam.tAz += sdt * 0.05;
+                    const auto = playing && now - lastTouch > 4000 ? 1 + 0.22 * Math.sin(simT * 0.06) : 1;
+                    const k = Math.min(1, dt * 4);
+                    cam.az += (cam.tAz - cam.az) * k; cam.el += (cam.tEl - cam.el) * k;
+                    cam.dist += (cam.base * auto - cam.dist) * k;
+                    focus.lerp(p.clone().setY(1.2), Math.min(1, dt * 3 + (focus.lengthSq() === 0 ? 1 : 0)));
+                    camera.position.set(focus.x + Math.cos(cam.el) * Math.sin(cam.az) * cam.dist, focus.y + Math.sin(cam.el) * cam.dist, focus.z + Math.cos(cam.el) * Math.cos(cam.az) * cam.dist);
+                    camera.lookAt(focus);
+                    sun.target.position.copy(focus); sun.position.copy(focus).add(sunOff);
+
+                    if (ascii) {
+                        const g = post.uniforms.uGrid.value;
+                        camera.aspect = (g.x * cw) / (g.y * ch); camera.updateProjectionMatrix();
+                        renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear();
+                        renderer.render(scene, camera);
+                        renderer.setRenderTarget(null);
+                        renderer.render(postScene, postCam);
+                    } else {
+                        camera.aspect = W / H; camera.updateProjectionMatrix();
+                        renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 1);
+                        renderer.render(scene, camera);
+                    }
+                }
+
+                layout();
+                return {
+                    setActive(on) {
+                        active = on;
+                        if (on && !raf) { layout(); last = 0; raf = requestAnimationFrame(frame); }
+                        if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+                    }
+                };
+            }
+
+            return { setActive };
+        })();
 
         // Şifreli Canlı Mesaj Panosu / Duyuru Duvarı
         const BOARD_PASS = "soksunlar2026";
