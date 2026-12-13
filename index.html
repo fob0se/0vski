@@ -268,7 +268,7 @@
             z-index: 10;
             max-width: 1360px;
             margin: 0 auto;
-            padding: 36px 24px 120px 24px;
+            padding: 36px 24px 100px 24px;
         }
 
         /* Hero */
@@ -504,22 +504,6 @@
             border: 1px solid rgba(248, 113, 113, 0.28);
             padding: 3px 8px;
             border-radius: 6px;
-        }
-
-        .role-tag {
-            position: absolute;
-            bottom: 8px;
-            right: 14px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.64rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            color: #fff;
-            background: rgba(220, 38, 38, 0.32);
-            border: 1px solid rgba(248, 113, 113, 0.45);
-            padding: 2px 8px;
-            border-radius: 6px;
-            text-transform: uppercase;
         }
 
         .platform-badge {
@@ -861,76 +845,6 @@
             line-height: 1.5;
         }
 
-        /* Sunucu & Sesli Oda Izgarası */
-        .servers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 18px;
-        }
-
-        .server-card {
-            background: rgba(12, 4, 6, 0.78);
-            border: 1px solid rgba(248, 113, 113, 0.22);
-            border-radius: 16px;
-            padding: 18px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .srv-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .srv-name {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .srv-meta {
-            font-size: 0.75rem;
-            color: var(--text-sub);
-            margin-bottom: 12px;
-        }
-
-        .srv-bar {
-            width: 100%;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 99px;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-
-        .srv-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-deep), var(--accent-2));
-        }
-
-        .voice-room {
-            background: rgba(12, 4, 6, 0.75);
-            border: 1px solid rgba(248, 113, 113, 0.18);
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 12px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .voice-user {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(220, 38, 38, 0.14);
-            border: 1px solid rgba(248, 113, 113, 0.28);
-            color: #fee2e2;
-            font-size: 0.74rem;
-            padding: 4px 10px;
-            border-radius: 8px;
-            margin: 6px 6px 0 0;
-        }
-
         /* Canlı Aktivite Akışı */
         .feed-item {
             display: flex;
@@ -1008,23 +922,54 @@
             font-size: 0.82rem;
         }
 
-        /* Yüzen Mini Radyo / Müzik Çalar */
+        /* Gizlenebilir Yüzen Radyo & Müzik Çalar */
+        .radio-launcher {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 145;
+            background: rgba(14, 5, 7, 0.94);
+            border: 1px solid rgba(248, 113, 113, 0.42);
+            color: #fee2e2;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 10px 15px;
+            border-radius: 99px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(220, 38, 38, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .radio-launcher:hover {
+            border-color: var(--accent-2);
+            background: rgba(220, 38, 38, 0.28);
+            transform: translateY(-2px);
+        }
+
         .radio-dock {
             position: fixed;
-            bottom: 18px;
-            left: 18px;
+            bottom: 68px;
+            left: 20px;
             z-index: 140;
-            background: rgba(14, 5, 7, 0.94);
-            border: 1px solid rgba(248, 113, 113, 0.35);
-            backdrop-filter: blur(18px);
+            background: rgba(14, 5, 7, 0.96);
+            border: 1px solid rgba(248, 113, 113, 0.38);
+            backdrop-filter: blur(20px);
             border-radius: 16px;
-            padding: 12px 16px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(220, 38, 38, 0.25);
-            display: flex;
+            padding: 14px 16px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.92), 0 0 28px rgba(220, 38, 38, 0.28);
+            display: none;
             flex-direction: column;
-            gap: 8px;
-            max-width: 390px;
-            width: calc(100% - 36px);
+            gap: 10px;
+            width: 340px;
+            max-width: calc(100vw - 40px);
+        }
+
+        .radio-dock.open {
+            display: flex;
         }
 
         .radio-top {
@@ -1048,19 +993,26 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            flex-wrap: wrap;
         }
 
         .radio-select {
             flex: 1;
-            background: rgba(24, 6, 10, 0.9);
+            min-width: 0;
+            background: rgba(24, 6, 10, 0.92);
             border: 1px solid rgba(248, 113, 113, 0.28);
             color: #fee2e2;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
-            padding: 5px 8px;
+            padding: 6px 8px;
             border-radius: 8px;
             outline: none;
+        }
+
+        .radio-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .radio-url-row {
@@ -1141,7 +1093,7 @@
             position: relative;
             z-index: 10;
             text-align: center;
-            padding: 28px 20px 90px 20px;
+            padding: 28px 20px 70px 20px;
             border-top: 1px solid rgba(248, 113, 113, 0.14);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
@@ -1177,7 +1129,8 @@
         </div>
         <div class="nav-controls">
             <button class="ctrl-btn" onclick="playSfx('click'); cycleTheme()">🩸 Kırmızı Tonu</button>
-            <button class="ctrl-btn" onclick="playSfx('click'); cycleBgMode()">🌌 Arka Plan</button>
+            <button class="ctrl-btn" onclick="playSfx('click'); cycleBgMode()">🌌 Arka Plan (7 Mod)</button>
+            <button class="ctrl-btn" onclick="playSfx('click'); triggerShockwave()">💥 Şok Dalgası</button>
             <button class="ctrl-btn" id="sfx-btn" onclick="toggleSfx()">🔊 Arayüz Sesi: Açık</button>
             <div class="ctrl-btn" id="ping-pill">⚡ 16ms</div>
             <div class="ctrl-btn" id="weather-pill">🌡️ İstanbul --°C</div>
@@ -1225,8 +1178,6 @@
         <!-- Görünüm Değiştirici -->
         <div class="view-switcher">
             <button class="view-tab active" id="tab-squad" onclick="playSfx('tab'); switchView('squad')">👥 Kadro (8)</button>
-            <button class="view-tab" id="tab-voice" onclick="playSfx('tab'); switchView('voice')">🎙️ Sesli Odalar & Sunucu</button>
-            <button class="view-tab" id="tab-servers" onclick="playSfx('tab'); switchView('servers')">🎮 Oyun Sunucuları</button>
             <button class="view-tab" id="tab-board" onclick="playSfx('tab'); switchView('board')">📌 Duyuru Duvarı</button>
             <button class="view-tab" id="tab-feed" onclick="playSfx('tab'); switchView('feed')">📡 Canlı Akış</button>
             <button class="view-tab" id="tab-terminal" onclick="playSfx('tab'); switchView('terminal')">💻 Terminal</button>
@@ -1247,38 +1198,14 @@
                         <option value="status">Sıralama: Çevrimiçi Önce</option>
                         <option value="name">Sıralama: İsim (A-Z)</option>
                     </select>
-                    <input type="text" class="search-input" id="search-box" placeholder="Üye adı, rütbe veya ID..." oninput="renderGrid()">
+                    <input type="text" class="search-input" id="search-box" placeholder="Üye adı veya ID ara..." oninput="renderGrid()">
                 </div>
             </div>
 
             <section class="members-grid" id="members-grid"></section>
         </div>
 
-        <!-- 2. Sesli Odalar & Discord Sunucu Widget'ı -->
-        <section class="panel-box" id="view-voice">
-            <div class="panel-title">
-                <span>🎙️ DISCORD SUNUCU WIDGET & ANLIK SESLİ KANALLAR</span>
-                <div style="display:flex; gap:8px; align-items:center;">
-                    <input type="text" class="custom-input" id="guild-id-input" placeholder="Discord Sunucu ID (Widget Açık)" style="width:240px;">
-                    <button class="ctrl-btn" onclick="playSfx('click'); loadDiscordWidget()">🔄 Bağlan</button>
-                </div>
-            </div>
-            <div id="discord-widget-container"></div>
-        </section>
-
-        <!-- 3. Oyun Sunucuları Durum Takibi -->
-        <section class="panel-box" id="view-servers">
-            <div class="panel-title">
-                <span>🎮 EKİP OYUN SUNUCULARI (CANLI DURUM & PİNG)</span>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <input type="text" class="custom-input" id="mc-ip-input" placeholder="MC Sunucu IP (ör: play.hypixel.net)" style="width:230px;">
-                    <button class="ctrl-btn" onclick="playSfx('click'); addCustomMcServer()">+ MC Sunucu Sorgula</button>
-                </div>
-            </div>
-            <div class="servers-grid" id="servers-grid"></div>
-        </section>
-
-        <!-- 4. Şifreli Canlı Mesaj Panosu / Duyuru Duvarı -->
+        <!-- 2. Şifreli Canlı Mesaj Panosu / Duyuru Duvarı -->
         <section class="panel-box" id="view-board">
             <div class="panel-title">
                 <span>📌 ŞİFRELİ EKİP DUYURU DUVARI & NOT PANOSU</span>
@@ -1293,7 +1220,7 @@
             <div id="board-list"></div>
         </section>
 
-        <!-- 5. Canlı Aktivite Akışı -->
+        <!-- 3. Canlı Aktivite Akışı -->
         <section class="panel-box" id="view-feed">
             <div class="panel-title">
                 <span>● CANLI SİSTEM GÜNLÜĞÜ (SON DURUM DEĞİŞİKLİKLERİ)</span>
@@ -1301,11 +1228,11 @@
             <div id="feed-list"></div>
         </section>
 
-        <!-- 6. Komuta Terminali -->
+        <!-- 4. Komuta Terminali -->
         <section class="terminal-box" id="view-terminal">
             <div class="term-header">
-                <span>SOKSUNLAR_AS // SYSTEM SHELL v6.0</span>
-                <span>Komutlar: help, kadro, aktif, spotify, radyo, duyuru, ping, tema, arkaplan, clear</span>
+                <span>SOKSUNLAR_AS // SYSTEM SHELL v7.0</span>
+                <span>Komutlar: help, kadro, aktif, spotify, radyo, duyuru, ping, tema, arkaplan, sok, clear</span>
             </div>
             <div class="term-output" id="term-output">SOKSUNLAR A.Ş. Komuta Terminaline Hoş Geldiniz.
 Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
@@ -1317,24 +1244,35 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         </section>
     </main>
 
-    <!-- Yüzen Gerçek Müzik / Radyo & YouTube / MP3 Mini Çalar -->
-    <div class="radio-dock">
+    <!-- Açılıp Kapanabilir Radyo Butonu & Paneli -->
+    <button class="radio-launcher" id="radio-launcher" onclick="toggleRadioDock()">
+        <span>📻 Radyo / Müzik</span>
+        <span id="radio-badge-dot" style="width:8px; height:8px; border-radius:50%; background:#475569;"></span>
+    </button>
+
+    <div class="radio-dock" id="radio-dock">
         <div class="radio-top">
-            <div class="radio-title" id="radio-now-playing">📻 Radyo Beklemede — Kanal Seç</div>
-            <button class="ctrl-btn" style="padding:4px 8px; font-size:0.68rem;" onclick="playSfx('click'); toggleCustomMediaInput()">🔗 MP3/YT</button>
+            <div class="radio-title" id="radio-now-playing">📻 Radyo Beklemede</div>
+            <button class="ctrl-btn" style="padding:3px 8px; font-size:0.68rem;" onclick="toggleRadioDock()">✕ Gizle</button>
         </div>
         <div class="radio-controls">
             <select class="radio-select" id="radio-station" onchange="changeStation()">
-                <option value="lofi">🎧 Chill Lo-Fi Beats (Canlı Radyo)</option>
-                <option value="synthwave">🌃 Dark Synthwave / Outrun (Canlı)</option>
-                <option value="phonk">🔥 Drift Phonk / Bass Mix (Canlı)</option>
-                <option value="cyber">⚡ Cyberpunk Dark Electro (Canlı)</option>
+                <option value="lofi">🎧 Chill Lo-Fi Beats (Canlı)</option>
+                <option value="synthwave">🌃 Dark Synthwave (Canlı)</option>
+                <option value="phonk">🔥 Drift Phonk Mix (Canlı)</option>
+                <option value="cyber">⚡ Cyberpunk Electro (Canlı)</option>
             </select>
-            <button class="ctrl-btn" id="radio-play-btn" onclick="toggleRadio()">▶ Çal</button>
-            <input type="range" id="radio-vol" min="0" max="1" step="0.05" value="0.45" style="width:58px; accent-color:#ef4444;" oninput="setRadioVolume(this.value)">
+            <button class="ctrl-btn" id="radio-play-btn" style="padding:6px 10px;" onclick="toggleRadio()">▶ Çal</button>
+        </div>
+        <div class="radio-bottom-row">
+            <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-size:0.72rem; color:#fca5a5;">🔊</span>
+                <input type="range" id="radio-vol" min="0" max="1" step="0.05" value="0.45" style="width:90px; accent-color:#ef4444;" oninput="setRadioVolume(this.value)">
+            </div>
+            <button class="ctrl-btn" style="padding:4px 9px; font-size:0.68rem;" onclick="playSfx('click'); toggleCustomMediaInput()">🔗 MP3 / YouTube</button>
         </div>
         <div class="radio-url-row" id="radio-url-row">
-            <input type="text" class="custom-input" id="custom-media-url" placeholder="MP3 linki veya YouTube URL yapıştır..." style="flex:1; padding:5px 8px; font-size:0.72rem;">
+            <input type="text" class="custom-input" id="custom-media-url" placeholder="MP3 veya YouTube URL yapıştır..." style="flex:1; padding:5px 8px; font-size:0.72rem;">
             <button class="ctrl-btn" style="padding:5px 9px; font-size:0.7rem;" onclick="loadCustomMedia()">Yükle</button>
         </div>
         <div id="yt-embed-box" style="display:none; margin-top:4px; border-radius:10px; overflow:hidden;"></div>
@@ -1367,16 +1305,16 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             "1455712890056216700"
         ];
 
-        // Her üyeye özel rütbe/rozet ve sosyal medya bağlantıları
+        // Sosyal medya bağlantıları
         const MEMBER_PROFILES = {
-            "765351959825612811": { role: "👑 KURUCU", steam: "https://steamcommunity.com", ig: "https://instagram.com", kick: "https://kick.com", twitch: "https://twitch.tv" },
-            "534752127889834011": { role: "⚔️ YÖNETİCİ", steam: "https://steamcommunity.com", ig: "https://instagram.com", kick: "https://kick.com" },
-            "1128389048642326618": { role: "🛡️ OPERASYON", steam: "https://steamcommunity.com", twitch: "https://twitch.tv" },
-            "1253443274509914148": { role: "🎯 KESKİN NİŞANCI", steam: "https://steamcommunity.com", kick: "https://kick.com" },
-            "1321181512913125491": { role: "🦉 GECE KUŞU", ig: "https://instagram.com", twitch: "https://twitch.tv" },
-            "1537923884366430301": { role: "⚡ SİBER BİRİM", steam: "https://steamcommunity.com", ig: "https://instagram.com" },
-            "966103637837377578": { role: "🔥 VANGUARD", steam: "https://steamcommunity.com", kick: "https://kick.com" },
-            "1455712890056216700": { role: "🕶️ GÖLGE EKİP", ig: "https://instagram.com", twitch: "https://twitch.tv" }
+            "765351959825612811": { steam: "https://steamcommunity.com", ig: "https://instagram.com", kick: "https://kick.com", twitch: "https://twitch.tv" },
+            "534752127889834011": { steam: "https://steamcommunity.com", ig: "https://instagram.com", kick: "https://kick.com" },
+            "1128389048642326618": { steam: "https://steamcommunity.com", twitch: "https://twitch.tv" },
+            "1253443274509914148": { steam: "https://steamcommunity.com", kick: "https://kick.com" },
+            "1321181512913125491": { ig: "https://instagram.com", twitch: "https://twitch.tv" },
+            "1537923884366430301": { steam: "https://steamcommunity.com", ig: "https://instagram.com" },
+            "966103637837377578": { steam: "https://steamcommunity.com", kick: "https://kick.com" },
+            "1455712890056216700": { ig: "https://instagram.com", twitch: "https://twitch.tv" }
         };
 
         const membersState = {};
@@ -1392,7 +1330,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         let currentFilter = "all";
         const activityLogs = [];
 
-        // Mekanik / Siber Arayüz Ses Efektleri Motoru (Web Audio API)
+        // Mekanik / Siber Arayüz Ses Efektleri Motoru
         let sfxEnabled = true;
         let sfxCtx = null;
 
@@ -1426,6 +1364,16 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     gain.connect(sfxCtx.destination);
                     osc.start(now);
                     osc.stop(now + 0.085);
+                } else if (type === "shock") {
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+                    osc.connect(gain);
+                    gain.connect(sfxCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
                 } else {
                     osc.type = "square";
                     osc.frequency.setValueAtTime(880, now);
@@ -1446,12 +1394,17 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             if (sfxEnabled) playSfx("tab");
         }
 
-        // Gerçek Müzik / Radyo Çalar & MP3/YouTube Desteği
+        // Açılıp Kapanabilir Radyo Dock Kontrolleri
+        function toggleRadioDock() {
+            playSfx("click");
+            document.getElementById("radio-dock").classList.toggle("open");
+        }
+
         const RADIO_STREAMS = {
-            lofi: { name: "Chill Lo-Fi Beats (Canlı)", url: "https://streams.ilovemusic.de/iloveradio17.mp3" },
-            synthwave: { name: "Dark Synthwave / Nightride FM", url: "https://stream.nightride.fm/nightride.m4a" },
-            phonk: { name: "Drift Phonk / Hard Bass FM", url: "https://streams.ilovemusic.de/iloveradio2.mp3" },
-            cyber: { name: "Cyberpunk Dark Electro FM", url: "https://stream.nightride.fm/chillsynth.m4a" }
+            lofi: { name: "Chill Lo-Fi Beats", url: "https://streams.ilovemusic.de/iloveradio17.mp3" },
+            synthwave: { name: "Dark Synthwave FM", url: "https://stream.nightride.fm/nightride.m4a" },
+            phonk: { name: "Drift Phonk FM", url: "https://streams.ilovemusic.de/iloveradio2.mp3" },
+            cyber: { name: "Cyberpunk Electro", url: "https://stream.nightride.fm/chillsynth.m4a" }
         };
 
         const radioAudio = document.getElementById("radio-audio");
@@ -1461,6 +1414,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         function toggleRadio() {
             playSfx("click");
             const btn = document.getElementById("radio-play-btn");
+            const dot = document.getElementById("radio-badge-dot");
             const key = document.getElementById("radio-station").value;
             const st = RADIO_STREAMS[key];
 
@@ -1471,7 +1425,9 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 radioAudio.play().then(() => {
                     isRadioPlaying = true;
                     btn.textContent = "⏸ Durdur";
-                    document.getElementById("radio-now-playing").textContent = `🔴 Çalıyor: ${st.name}`;
+                    dot.style.background = "#22c55e";
+                    dot.style.boxShadow = "0 0 10px #22c55e";
+                    document.getElementById("radio-now-playing").textContent = `🔴 ${st.name}`;
                     showToast(`Radyo Başlatıldı: ${st.name}`);
                 }).catch(() => {
                     showToast("Akış başlatılamadı, tekrar tıklayın.");
@@ -1480,7 +1436,9 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 radioAudio.pause();
                 isRadioPlaying = false;
                 btn.textContent = "▶ Çal";
-                document.getElementById("radio-now-playing").textContent = `⏸ Duraklatıldı: ${st.name}`;
+                dot.style.background = "#475569";
+                dot.style.boxShadow = "none";
+                document.getElementById("radio-now-playing").textContent = `⏸ ${st.name}`;
             }
         }
 
@@ -1491,9 +1449,9 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             radioAudio.src = st.url;
             if (isRadioPlaying) {
                 radioAudio.play().catch(() => {});
-                document.getElementById("radio-now-playing").textContent = `🔴 Çalıyor: ${st.name}`;
+                document.getElementById("radio-now-playing").textContent = `🔴 ${st.name}`;
             } else {
-                document.getElementById("radio-now-playing").textContent = `📻 Seçili: ${st.name}`;
+                document.getElementById("radio-now-playing").textContent = `📻 ${st.name}`;
             }
         }
 
@@ -1512,6 +1470,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
 
             const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
             const ytBox = document.getElementById("yt-embed-box");
+            const dot = document.getElementById("radio-badge-dot");
 
             if (ytMatch) {
                 radioAudio.pause();
@@ -1519,7 +1478,8 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 document.getElementById("radio-play-btn").textContent = "▶ Çal";
                 ytBox.style.display = "block";
                 ytBox.innerHTML = `<iframe width="100%" height="140" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-                document.getElementById("radio-now-playing").textContent = "▶️ YouTube Oynatıcı Aktif";
+                document.getElementById("radio-now-playing").textContent = "▶️ YouTube Aktif";
+                dot.style.background = "#ef4444";
                 showToast("YouTube videosu yüklendi");
             } else {
                 ytBox.style.display = "none";
@@ -1528,7 +1488,8 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 radioAudio.play().then(() => {
                     isRadioPlaying = true;
                     document.getElementById("radio-play-btn").textContent = "⏸ Durdur";
-                    document.getElementById("radio-now-playing").textContent = "🎵 Özel MP3 Akışı Çalıyor";
+                    document.getElementById("radio-now-playing").textContent = "🎵 Özel MP3 Akışı";
+                    dot.style.background = "#22c55e";
                     showToast("Özel MP3 akışı başlatıldı");
                 }).catch(() => showToast("Geçerli bir MP3/ses bağlantısı girin"));
             }
@@ -1576,11 +1537,21 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             showToast(`Kırmızı Tonu: ${t.name}`);
         }
 
-        // Özel İmleç Halkası
+        // Özel İmleç Halkası & Fare Koordinatı
         const cursorRing = document.getElementById("cursor-ring");
+        const mousePos = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false };
+
         document.addEventListener("mousemove", (e) => {
             cursorRing.style.left = e.clientX + "px";
             cursorRing.style.top = e.clientY + "px";
+            mousePos.x = e.clientX;
+            mousePos.y = e.clientY;
+            mousePos.active = true;
+        });
+
+        document.addEventListener("click", (e) => {
+            if (e.target.closest("button, a, input, select, .radio-dock")) return;
+            spawnShockwave(e.clientX, e.clientY);
         });
 
         let toastTimer = null;
@@ -1609,14 +1580,22 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             });
         }, 120);
 
-        // 4 Modlu Kırmızı-Siyah Arka Plan Canvas
+        // GELİŞMİŞ 7 MODLU İNTERAKTİF ARKA PLAN MOTORU + ŞOK DALGALARI
         const canvas = document.getElementById("bg-canvas");
         const ctx = canvas.getContext("2d");
         let bgMode = 0;
-        const bgNames = ["Kızıl Sinir Ağı", "Dijital Yağmur", "3D Yıldız Hızı", "Siber Izgara"];
+        const bgNames = [
+            "1/7: İnteraktif Kızıl Sinir Ağı",
+            "2/7: 3D Perspektif Siber Dalga",
+            "3/7: Kızıl Matrix Yağmuru",
+            "4/7: Hiperuzay Yıldız Tüneli",
+            "5/7: Yükselen Kor & Kıvılcımlar",
+            "6/7: Taktik Radar Taraması",
+            "7/7: DNA Siber Sarmal"
+        ];
 
         function cycleBgMode() {
-            bgMode = (bgMode + 1) % 4;
+            bgMode = (bgMode + 1) % bgNames.length;
             showToast(`Arka plan: ${bgNames[bgMode]}`);
         }
 
@@ -1627,117 +1606,285 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         window.addEventListener("resize", resizeCanvas);
         resizeCanvas();
 
-        const particles = Array.from({ length: 85 }, () => ({
+        // Şok dalgaları dizisi
+        const shockwaves = [];
+        function spawnShockwave(x, y) {
+            shockwaves.push({
+                x: x ?? canvas.width / 2,
+                y: y ?? canvas.height / 2,
+                r: 10,
+                maxR: Math.max(canvas.width, canvas.height) * 0.65,
+                alpha: 0.75
+            });
+        }
+
+        function triggerShockwave() {
+            playSfx("shock");
+            spawnShockwave(canvas.width / 2, canvas.height / 2);
+            // Parçacıkları merkezden dışa it
+            particles.forEach(p => {
+                const angle = Math.atan2(p.y - canvas.height / 2, p.x - canvas.width / 2);
+                p.dx += Math.cos(angle) * 4.5;
+                p.dy += Math.sin(angle) * 4.5;
+            });
+        }
+
+        // Mod 1: İnteraktif Parçacık Ağı
+        const particles = Array.from({ length: 105 }, () => ({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
-            r: Math.random() * 1.9 + 0.6,
-            dx: (Math.random() - 0.5) * 0.55,
-            dy: (Math.random() - 0.5) * 0.55
+            r: Math.random() * 2.1 + 0.7,
+            dx: (Math.random() - 0.5) * 0.7,
+            dy: (Math.random() - 0.5) * 0.7
         }));
 
-        const drops = Array.from({ length: 95 }, () => Math.random() * canvas.height);
-        const stars = Array.from({ length: 150 }, () => ({
-            x: (Math.random() - 0.5) * 1600,
-            y: (Math.random() - 0.5) * 1600,
+        // Mod 3: Matrix Yağmuru
+        const matrixChars = "SOKSUNLAR01アイウエオカキクケコ";
+        const drops = Array.from({ length: 110 }, () => Math.random() * canvas.height);
+
+        // Mod 4: Hiperuzay Yıldızları
+        const stars = Array.from({ length: 220 }, () => ({
+            x: (Math.random() - 0.5) * 1800,
+            y: (Math.random() - 0.5) * 1800,
             z: Math.random() * 1000
+        }));
+
+        // Mod 5: Kor & Kıvılcımlar
+        const embers = Array.from({ length: 110 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.6 + 0.8,
+            vy: -(Math.random() * 1.6 + 0.5),
+            vx: (Math.random() - 0.5) * 0.8,
+            alpha: Math.random() * 0.8 + 0.2
         }));
 
         function getAccentColor() {
             return getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#dc2626";
         }
 
-        let gridOffset = 0;
+        let phase = 0;
+        let radarAngle = 0;
+
         function animateBg() {
             const accent = getAccentColor();
+            phase += 0.025;
+
             if (bgMode === 0) {
+                // 1. İnteraktif Sinir Ağı + Fare Çekimi
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 particles.forEach((p, i) => {
                     p.x += p.dx;
                     p.y += p.dy;
+                    p.dx *= 0.992;
+                    p.dy *= 0.992;
+                    if (Math.abs(p.dx) < 0.25) p.dx += (Math.random() - 0.5) * 0.15;
+                    if (Math.abs(p.dy) < 0.25) p.dy += (Math.random() - 0.5) * 0.15;
+
                     if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
                     if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+                    // Fareye yakın çizgi bağlantısı
+                    if (mousePos.active) {
+                        const mDist = Math.hypot(p.x - mousePos.x, p.y - mousePos.y);
+                        if (mDist < 175) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mousePos.x, mousePos.y);
+                            ctx.strokeStyle = "#f87171";
+                            ctx.globalAlpha = 0.35 * (1 - mDist / 175);
+                            ctx.stroke();
+                        }
+                    }
 
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                     ctx.fillStyle = accent;
-                    ctx.globalAlpha = 0.62;
+                    ctx.globalAlpha = 0.72;
                     ctx.fill();
 
                     for (let j = i + 1; j < particles.length; j++) {
                         const p2 = particles[j];
                         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (dist < 125) {
+                        if (dist < 130) {
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(p2.x, p2.y);
                             ctx.strokeStyle = accent;
-                            ctx.globalAlpha = 0.18 * (1 - dist / 125);
+                            ctx.globalAlpha = 0.22 * (1 - dist / 130);
                             ctx.stroke();
                         }
                     }
                 });
                 ctx.globalAlpha = 1;
             } else if (bgMode === 1) {
-                ctx.fillStyle = "rgba(5, 2, 3, 0.15)";
+                // 2. 3D Perspektif Siber Dalga Izgarası
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const cols = 34;
+                const rows = 22;
+                const spacingX = canvas.width / (cols - 1);
+                const spacingY = canvas.height / (rows - 1);
+                ctx.strokeStyle = accent;
+
+                for (let r = 0; r < rows; r++) {
+                    ctx.beginPath();
+                    ctx.globalAlpha = 0.08 + (r / rows) * 0.25;
+                    for (let c = 0; c < cols; c++) {
+                        const x = c * spacingX;
+                        const distMouse = mousePos.active ? Math.hypot(x - mousePos.x, r * spacingY - mousePos.y) : 999;
+                        const boost = distMouse < 180 ? (180 - distMouse) * 0.16 : 0;
+                        const y = r * spacingY + Math.sin(c * 0.35 + phase) * 14 + Math.cos(r * 0.4 + phase) * 10 - boost;
+                        if (c === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1;
+            } else if (bgMode === 2) {
+                // 3. Kızıl Matrix Yağmuru
+                ctx.fillStyle = "rgba(5, 2, 3, 0.16)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.fillStyle = accent;
                 ctx.font = "14px JetBrains Mono";
                 drops.forEach((y, i) => {
-                    const char = Math.random() > 0.5 ? "1" : "0";
-                    const x = i * 20;
+                    const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                    const x = i * 18;
                     ctx.fillText(char, x, y);
                     drops[i] = y > canvas.height && Math.random() > 0.975 ? 0 : y + 18;
                 });
-            } else if (bgMode === 2) {
-                ctx.fillStyle = "rgba(5, 2, 3, 0.35)";
+            } else if (bgMode === 3) {
+                // 4. Hiperuzay Yıldız Tüneli
+                ctx.fillStyle = "rgba(5, 2, 3, 0.32)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 const cx = canvas.width / 2;
                 const cy = canvas.height / 2;
                 stars.forEach(s => {
-                    s.z -= 5.5;
-                    if (s.z <= 1) s.z = 1000;
-                    const sx = (s.x / s.z) * 420 + cx;
-                    const sy = (s.y / s.z) * 420 + cy;
-                    const r = Math.max(0.5, (1 - s.z / 1000) * 3.2);
+                    const prevZ = s.z;
+                    s.z -= 7.5;
+                    if (s.z <= 1) {
+                        s.z = 1000;
+                        return;
+                    }
+                    const sx = (s.x / s.z) * 440 + cx;
+                    const sy = (s.y / s.z) * 440 + cy;
+                    const px = (s.x / prevZ) * 440 + cx;
+                    const py = (s.y / prevZ) * 440 + cy;
                     ctx.beginPath();
-                    ctx.arc(sx, sy, r, 0, Math.PI * 2);
-                    ctx.fillStyle = accent;
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(sx, sy);
+                    ctx.strokeStyle = accent;
+                    ctx.lineWidth = Math.max(0.6, (1 - s.z / 1000) * 2.5);
+                    ctx.stroke();
+                });
+                ctx.lineWidth = 1;
+            } else if (bgMode === 4) {
+                // 5. Yükselen Kor & Kıvılcımlar
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                embers.forEach(em => {
+                    em.y += em.vy;
+                    em.x += em.vx + Math.sin(phase + em.y * 0.02) * 0.5;
+                    if (em.y < -10) {
+                        em.y = canvas.height + 10;
+                        em.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
+                    ctx.fillStyle = em.r > 2 ? "#f87171" : accent;
+                    ctx.globalAlpha = em.alpha;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = accent;
                     ctx.fill();
                 });
-            } else {
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 1;
+            } else if (bgMode === 5) {
+                // 6. Taktik Radar Taraması
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+                const maxR = Math.min(cx, cy) * 0.92;
+                radarAngle += 0.018;
+
                 ctx.strokeStyle = accent;
-                ctx.globalAlpha = 0.14;
-                gridOffset = (gridOffset + 0.6) % 45;
-                for (let x = 0; x < canvas.width; x += 45) {
+                for (let i = 1; i <= 4; i++) {
                     ctx.beginPath();
-                    ctx.moveTo(x, 0);
-                    ctx.lineTo(x, canvas.height);
+                    ctx.globalAlpha = 0.14;
+                    ctx.arc(cx, cy, (maxR / 4) * i, 0, Math.PI * 2);
                     ctx.stroke();
                 }
-                for (let y = gridOffset; y < canvas.height; y += 45) {
+
+                // Radar tarama çizgisi
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + Math.cos(radarAngle) * maxR, cy + Math.sin(radarAngle) * maxR);
+                ctx.globalAlpha = 0.45;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.lineWidth = 1;
+                ctx.globalAlpha = 1;
+            } else {
+                // 7. DNA Siber Sarmal
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const cx = canvas.width / 2;
+                const count = 42;
+                const stepY = canvas.height / count;
+                for (let i = 0; i < count; i++) {
+                    const y = i * stepY + 10;
+                    const offset = Math.sin(i * 0.25 + phase) * 220;
+                    const x1 = cx + offset;
+                    const x2 = cx - offset;
+
                     ctx.beginPath();
-                    ctx.moveTo(0, y);
-                    ctx.lineTo(canvas.width, y);
+                    ctx.moveTo(x1, y);
+                    ctx.lineTo(x2, y);
+                    ctx.strokeStyle = accent;
+                    ctx.globalAlpha = 0.16;
                     ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(x1, y, 3.2, 0, Math.PI * 2);
+                    ctx.fillStyle = "#ef4444";
+                    ctx.globalAlpha = 0.7;
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(x2, y, 3.2, 0, Math.PI * 2);
+                    ctx.fillStyle = "#991b1b";
+                    ctx.globalAlpha = 0.7;
+                    ctx.fill();
                 }
                 ctx.globalAlpha = 1;
             }
+
+            // Aktif Şok Dalgalarını Çiz
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.r += 14;
+                sw.alpha *= 0.94;
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+                ctx.strokeStyle = "#f87171";
+                ctx.lineWidth = 2.5;
+                ctx.globalAlpha = sw.alpha;
+                ctx.stroke();
+                ctx.lineWidth = 1;
+                ctx.globalAlpha = 1;
+                if (sw.alpha < 0.02 || sw.r > sw.maxR) shockwaves.splice(i, 1);
+            }
+
             requestAnimationFrame(animateBg);
         }
         animateBg();
 
         // Sekme Değiştirme
         function switchView(view) {
-            const views = ["squad", "voice", "servers", "board", "feed", "terminal"];
+            const views = ["squad", "board", "feed", "terminal"];
             views.forEach(v => {
                 const tab = document.getElementById("tab-" + v);
                 if (tab) tab.classList.toggle("active", v === view);
             });
 
             document.getElementById("view-squad").style.display = view === "squad" ? "block" : "none";
-            document.getElementById("view-voice").classList.toggle("active", view === "voice");
-            document.getElementById("view-servers").classList.toggle("active", view === "servers");
             document.getElementById("view-board").classList.toggle("active", view === "board");
             document.getElementById("view-feed").classList.toggle("active", view === "feed");
             document.getElementById("view-terminal").classList.toggle("active", view === "terminal");
@@ -1745,125 +1892,10 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             if (view === "terminal") document.getElementById("term-input").focus();
         }
 
-        // Sesli Oda & Discord Sunucu Widget'ı
-        function loadDiscordWidget() {
-            const container = document.getElementById("discord-widget-container");
-            const guildId = document.getElementById("guild-id-input").value.trim();
-
-            if (!guildId) {
-                // Canlı kadro verilerinden otomatik sesli/aktif oda simülasyonu göster
-                const onlineMembers = TEAM_IDS
-                    .map(id => membersState[id].data)
-                    .filter(d => d && d.discord_status !== "offline");
-
-                const inGameMembers = onlineMembers.filter(d => d.activities && d.activities.some(a => a.type === 0));
-                const chillMembers = onlineMembers.filter(d => !inGameMembers.includes(d));
-
-                container.innerHTML = `
-                    <div style="font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--text-sub); margin-bottom:14px;">
-                        Sunucu ID girilmediği için kadro üyelerinin anlık durumuna göre canlı oda dağılımı gösteriliyor. (Gerçek Discord sunucu widget'ı için yukarıya Sunucu ID girin.)
-                    </div>
-                    <div class="voice-room">
-                        <div style="color:#ef4444; font-weight:800; font-size:0.84rem;">🔊 OPERASYON ODASI #1 — OYUN TAKIMI (${inGameMembers.length})</div>
-                        <div>${inGameMembers.length ? inGameMembers.map(d => `<span class="voice-user">🎙️ ${d.discord_user.global_name || d.discord_user.username}</span>`).join("") : `<span style="color:var(--text-sub); font-size:0.75rem;">Şu an oyunda aktif üye yok</span>`}</div>
-                    </div>
-                    <div class="voice-room">
-                        <div style="color:#fca5a5; font-weight:800; font-size:0.84rem;">🔊 SOHBET & KARARGAH (${chillMembers.length})</div>
-                        <div>${chillMembers.length ? chillMembers.map(d => `<span class="voice-user">🎧 ${d.discord_user.global_name || d.discord_user.username}</span>`).join("") : `<span style="color:var(--text-sub); font-size:0.75rem;">Oda şu an boş</span>`}</div>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = `<div style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:#fca5a5;">Discord sunucu verisi çekiliyor...</div>`;
-            fetch(`https://discord.com/api/guilds/${guildId}/widget.json`)
-                .then(r => {
-                    if (!r.ok) throw new Error("Widget kapalı");
-                    return r.json();
-                })
-                .then(data => {
-                    const channelsHtml = (data.channels || []).map(ch => {
-                        const membersInCh = (data.members || []).filter(m => m.channel_id === ch.id);
-                        return `
-                            <div class="voice-room">
-                                <div style="color:#ef4444; font-weight:800; font-size:0.84rem;">🔊 ${ch.name} (${membersInCh.length})</div>
-                                <div>${membersInCh.length ? membersInCh.map(m => `<span class="voice-user">🎙️ ${m.username}</span>`).join("") : `<span style="color:var(--text-sub); font-size:0.75rem;">Kanal boş</span>`}</div>
-                            </div>
-                        `;
-                    }).join("");
-
-                    container.innerHTML = `
-                        <div style="font-family:'JetBrains Mono', monospace; font-size:0.84rem; color:#fff; margin-bottom:14px;">
-                            🏰 Sunucu: <strong>${data.name}</strong> — Çevrimiçi: <strong style="color:#22c55e;">${data.presence_count}</strong>
-                        </div>
-                        ${channelsHtml || `<div style="color:var(--text-sub); font-family:'JetBrains Mono', monospace; font-size:0.8rem;">Sesli kanal bulunamadı.</div>`}
-                    `;
-                    showToast("Discord sunucu widget'ı bağlandı!");
-                })
-                .catch(() => {
-                    container.innerHTML = `<div style="color:#f87171; font-family:'JetBrains Mono', monospace; font-size:0.8rem;">Sunucu verisi alınamadı. Discord Sunucu Ayarları > Widget sekmesinden 'Sunucu Widget'ını Etkinleştir' seçeneğinin açık olduğundan emin olun.</div>`;
-                });
-        }
-
-        // Oyun Sunucuları Durum Takibi
-        const gameServers = [
-            { name: "SOKSUNLAR CS2 // REKABETÇİ", game: "Counter-Strike 2", ip: "cs2.soksunlar.gg:27015", players: 14, max: 16, ping: 19, online: true },
-            { name: "SOKSUNLAR FIVEM // ROLEPLAY", game: "GTA V / FiveM", ip: "cfx.re/join/soksunlar", players: 48, max: 64, ping: 28, online: true },
-            { name: "SOKSUNLAR RUST // 2X MODDED", game: "Rust", ip: "rust.soksunlar.gg:28015", players: 32, max: 100, ping: 34, online: true }
-        ];
-
-        function renderServers() {
-            const grid = document.getElementById("servers-grid");
-            grid.innerHTML = gameServers.map(s => {
-                const pct = Math.min(100, Math.round((s.players / s.max) * 100));
-                return `
-                    <div class="server-card">
-                        <div class="srv-head">
-                            <div class="srv-name">${s.name}</div>
-                            <span style="font-size:0.72rem; color:${s.online ? '#22c55e' : '#ef4444'};">● ${s.online ? 'AKTİF' : 'KAPALI'}</span>
-                        </div>
-                        <div class="srv-meta">${s.game} • IP: <span style="color:#fecaca;">${s.ip}</span></div>
-                        <div class="srv-bar"><div class="srv-bar-fill" style="width:${pct}%;"></div></div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:#e2e8f0;">
-                            <span>👥 Oyuncu: <strong>${s.players}/${s.max}</strong></span>
-                            <span>⚡ Ping: <strong style="color:#fca5a5;">${s.ping}ms</strong></span>
-                            <button class="id-copy-btn" onclick="copyId('${s.ip}')">IP Kopyala</button>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function addCustomMcServer() {
-            const ip = document.getElementById("mc-ip-input").value.trim();
-            if (!ip) return;
-            showToast(`${ip} sorgulanıyor...`);
-            fetch(`https://api.mcsrvstat.us/2/${encodeURIComponent(ip)}`)
-                .then(r => r.json())
-                .then(data => {
-                    if (data && data.online) {
-                        gameServers.unshift({
-                            name: `MINECRAFT // ${ip.toUpperCase()}`,
-                            game: `Minecraft ${data.version || ''}`,
-                            ip,
-                            players: data.players ? data.players.online : 0,
-                            max: data.players ? data.players.max : 100,
-                            ping: 24,
-                            online: true
-                        });
-                        renderServers();
-                        showToast(`${ip} eklendi!`);
-                    } else {
-                        showToast("Sunucu çevrimdışı veya erişilemiyor.");
-                    }
-                })
-                .catch(() => showToast("Sorgu hatası."));
-        }
-
         // Şifreli Canlı Mesaj Panosu / Duyuru Duvarı
         const BOARD_PASS = "soksunlar2026";
         let announcements = JSON.parse(localStorage.getItem("soksunlar_board") || "null") || [
-            { author: "KURUCU", time: "Sistem Başlangıcı", text: "SOKSUNLAR A.Ş. Komuta Merkezi v6.0 aktif. Akşam 22:00'de tüm kadro sesli odada toplanıyor." }
+            { author: "SOKSUNLAR A.Ş.", time: "Sistem Başlangıcı", text: "SOKSUNLAR A.Ş. Komuta Merkezi v7.0 aktif. Akşam 22:00'de tüm kadro toplanıyor." }
         ];
 
         function renderBoard() {
@@ -1942,12 +1974,15 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             out.textContent += "\nroot@soksunlar:~$ " + cmd + "\n";
 
             if (cmd === "help") {
-                out.textContent += "Komutlar:\n  kadro     -> 8 ekip üyesinin canlı durumunu listeler\n  aktif     -> Şu an çevrimiçi olan üyeleri gösterir\n  spotify   -> Spotify dinleyen üyeleri ve şarkıları gösterir\n  radyo     -> Canlı radyoyu başlatır/durdurur\n  duyuru    -> Son ekip duyurusunu gösterir\n  ping      -> Ağ gecikmesini ölçer\n  tema      -> Kırmızı renk tonunu değiştirir\n  arkaplan  -> Arka plan animasyonunu değiştirir\n  clear     -> Ekranı temizler\n";
+                out.textContent += "Komutlar:\n  kadro     -> 8 ekip üyesinin canlı durumunu listeler\n  aktif     -> Şu an çevrimiçi olan üyeleri gösterir\n  spotify   -> Spotify dinleyen üyeleri ve şarkıları gösterir\n  radyo     -> Canlı radyoyu başlatır/durdurur\n  duyuru    -> Son ekip duyurusunu gösterir\n  ping      -> Ağ gecikmesini ölçer\n  tema      -> Kırmızı renk tonunu değiştirir\n  arkaplan  -> Arka plan efekt modunu değiştirir\n  sok       -> Ekranda kızıl şok dalgası patlatır\n  clear     -> Ekranı temizler\n";
             } else if (cmd === "clear") {
                 out.textContent = "";
             } else if (cmd === "radyo") {
                 toggleRadio();
                 out.textContent += "Radyo durumu değiştirildi.\n";
+            } else if (cmd === "sok") {
+                triggerShockwave();
+                out.textContent += "Şok dalgası tetiklendi.\n";
             } else if (cmd === "duyuru") {
                 const top = announcements[0];
                 out.textContent += top ? `  [${top.author}]: ${top.text}\n` : "  Kayıtlı duyuru yok.\n";
@@ -1964,8 +1999,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     const d = membersState[id].data;
                     const name = d && d.discord_user ? (d.discord_user.global_name || d.discord_user.username) : id;
                     const st = d ? d.discord_status : "offline";
-                    const prof = MEMBER_PROFILES[id] || { role: "ÜYE" };
-                    out.textContent += `  [#0${membersState[id].order}] ${name} [${prof.role}] -> ${st.toUpperCase()}\n`;
+                    out.textContent += `  [#0${membersState[id].order}] ${name} -> ${st.toUpperCase()}\n`;
                 });
             } else if (cmd === "aktif") {
                 const actives = TEAM_IDS.filter(id => membersState[id].data && membersState[id].data.discord_status !== "offline");
@@ -2014,7 +2048,6 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             playSfx("tab");
             const entry = membersState[id];
             const d = entry.data;
-            const prof = MEMBER_PROFILES[id] || { role: "ÜYE" };
             const user = d ? d.discord_user : null;
             const displayName = user ? (user.global_name || user.username) : `Üye #0${entry.order}`;
             const username = user ? `@${user.username}` : id;
@@ -2038,7 +2071,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     <img src="${avatarUrl}" style="width:76px; height:76px; border-radius:50%; border:3px solid var(--accent);">
                     <div>
                         <div style="font-size:1.35rem; font-weight:800; color:#fff;">${displayName}</div>
-                        <div style="font-family:'JetBrains Mono', monospace; font-size:0.84rem; color:#fca5a5;">${username} • ${prof.role}</div>
+                        <div style="font-family:'JetBrains Mono', monospace; font-size:0.84rem; color:#fca5a5;">${username}</div>
                         <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:${statusColors[status]}; margin-top:4px;">● ${statusLabels[status]}</div>
                     </div>
                 </div>
@@ -2092,7 +2125,6 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             document.getElementById("stat-spotify").textContent = spotifyCount;
             document.getElementById("stat-playing").textContent = playingCount;
             document.getElementById("live-ticker").textContent = tickerItems.join("   ///   ");
-            loadDiscordWidget();
         }
 
         // 3D Eğimli Kart (Tilt) Dinleyicisi
@@ -2138,7 +2170,7 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             orderedIds.forEach(id => {
                 const entry = membersState[id];
                 const d = entry.data;
-                const prof = MEMBER_PROFILES[id] || { role: "ÜYE" };
+                const prof = MEMBER_PROFILES[id] || {};
 
                 const status = d ? (d.discord_status || "offline") : "offline";
                 const user = d ? d.discord_user : null;
@@ -2150,7 +2182,6 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 if (query) {
                     const match = displayName.toLowerCase().includes(query) ||
                                   username.toLowerCase().includes(query) ||
-                                  prof.role.toLowerCase().includes(query) ||
                                   id.includes(query);
                     if (!match) return;
                 }
@@ -2231,7 +2262,6 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     <div class="card-banner">
                         <span class="member-index">#0${entry.order}</span>
                         <span class="platform-badge">${platformText}</span>
-                        <span class="role-tag">${prof.role}</span>
                     </div>
                     <div class="card-content">
                         <div class="avatar-row">
@@ -2331,10 +2361,8 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             ws.onclose = () => setTimeout(connectLanyard, 3000);
         }
 
-        renderServers();
         renderBoard();
         renderFeed();
-        loadDiscordWidget();
         renderGrid();
         connectLanyard();
     </script>
