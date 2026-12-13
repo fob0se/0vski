@@ -88,6 +88,13 @@
             pointer-events: none;
         }
 
+        #click-fx-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+        }
+
         .scanlines {
             position: fixed;
             inset: 0;
@@ -1109,6 +1116,7 @@
 <body data-theme="default">
     <div id="cursor-ring"></div>
     <canvas id="bg-canvas"></canvas>
+    <canvas id="click-fx-canvas"></canvas>
     <div class="scanlines"></div>
     <div class="vignette"></div>
 
@@ -1380,16 +1388,6 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                     gain.connect(sfxCtx.destination);
                     osc.start(now);
                     osc.stop(now + 0.085);
-                } else if (type === "shock") {
-                    osc.type = "sawtooth";
-                    osc.frequency.setValueAtTime(160, now);
-                    osc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-                    osc.connect(gain);
-                    gain.connect(sfxCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.32);
                 } else {
                     osc.type = "square";
                     osc.frequency.setValueAtTime(880, now);
@@ -1564,6 +1562,111 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             mousePos.y = e.clientY;
             mousePos.active = true;
         });
+
+        // Tıklama Efekt Motoru (Kızıl Kıvılcım + Çift Halka + Merkez Parlaması)
+        const clickCanvas = document.getElementById("click-fx-canvas");
+        const clickCtx = clickCanvas.getContext("2d");
+        function resizeClickCanvas() {
+            clickCanvas.width = window.innerWidth;
+            clickCanvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeClickCanvas);
+        resizeClickCanvas();
+
+        const clickEffects = [];
+        function spawnClickBurst(x, y) {
+            const sparks = [];
+            const sparkCount = 16;
+            for (let i = 0; i < sparkCount; i++) {
+                const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+                const speed = 2.4 + Math.random() * 4.2;
+                sparks.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 1.8 + Math.random() * 2.2,
+                    color: i % 3 === 0 ? "#ffffff" : (i % 2 === 0 ? "#f87171" : "#dc2626")
+                });
+            }
+            clickEffects.push({
+                x,
+                y,
+                r1: 4,
+                r2: 1,
+                alpha: 1,
+                sparks
+            });
+        }
+
+        document.addEventListener("pointerdown", (e) => {
+            spawnClickBurst(e.clientX, e.clientY);
+            cursorRing.style.width = "22px";
+            cursorRing.style.height = "22px";
+            setTimeout(() => {
+                cursorRing.style.width = "34px";
+                cursorRing.style.height = "34px";
+            }, 130);
+        });
+
+        function renderClickEffects() {
+            clickCtx.clearRect(0, 0, clickCanvas.width, clickCanvas.height);
+            for (let i = clickEffects.length - 1; i >= 0; i--) {
+                const fx = clickEffects[i];
+                fx.r1 += 3.6;
+                fx.r2 += 2.1;
+                fx.alpha *= 0.92;
+
+                // Dış enerji halkası
+                clickCtx.beginPath();
+                clickCtx.arc(fx.x, fx.y, fx.r1, 0, Math.PI * 2);
+                clickCtx.strokeStyle = `rgba(248, 113, 113, ${fx.alpha * 0.85})`;
+                clickCtx.lineWidth = 2;
+                clickCtx.stroke();
+
+                // İç halka
+                clickCtx.beginPath();
+                clickCtx.arc(fx.x, fx.y, fx.r2, 0, Math.PI * 2);
+                clickCtx.strokeStyle = `rgba(220, 38, 38, ${fx.alpha})`;
+                clickCtx.lineWidth = 1.5;
+                clickCtx.stroke();
+
+                // Merkez parlaması
+                if (fx.alpha > 0.45) {
+                    const grad = clickCtx.createRadialGradient(fx.x, fx.y, 0, fx.x, fx.y, 18);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${(fx.alpha - 0.45) * 1.4})`);
+                    grad.addColorStop(0.5, `rgba(239, 68, 68, ${(fx.alpha - 0.45) * 0.9})`);
+                    grad.addColorStop(1, "rgba(220, 38, 38, 0)");
+                    clickCtx.fillStyle = grad;
+                    clickCtx.beginPath();
+                    clickCtx.arc(fx.x, fx.y, 18, 0, Math.PI * 2);
+                    clickCtx.fill();
+                }
+
+                // Kıvılcım parçacıkları
+                fx.sparks.forEach(sp => {
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.vx *= 0.93;
+                    sp.vy *= 0.93;
+                    clickCtx.save();
+                    clickCtx.globalAlpha = fx.alpha;
+                    clickCtx.fillStyle = sp.color;
+                    clickCtx.shadowBlur = 8;
+                    clickCtx.shadowColor = "#ef4444";
+                    clickCtx.beginPath();
+                    clickCtx.arc(sp.x, sp.y, sp.size * fx.alpha, 0, Math.PI * 2);
+                    clickCtx.fill();
+                    clickCtx.restore();
+                });
+
+                if (fx.alpha < 0.03) {
+                    clickEffects.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(renderClickEffects);
+        }
+        renderClickEffects();
 
         let toastTimer = null;
         function showToast(msg) {
