@@ -1565,11 +1565,6 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             mousePos.active = true;
         });
 
-        document.addEventListener("click", (e) => {
-            if (e.target.closest("button, a, input, select, .radio-dock")) return;
-            spawnShockwave(e.clientX, e.clientY);
-        });
-
         let toastTimer = null;
         function showToast(msg) {
             const el = document.getElementById("toast");
@@ -1621,29 +1616,6 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
         }
         window.addEventListener("resize", resizeCanvas);
         resizeCanvas();
-
-        // Şok dalgaları dizisi
-        const shockwaves = [];
-        function spawnShockwave(x, y) {
-            shockwaves.push({
-                x: x ?? canvas.width / 2,
-                y: y ?? canvas.height / 2,
-                r: 10,
-                maxR: Math.max(canvas.width, canvas.height) * 0.65,
-                alpha: 0.75
-            });
-        }
-
-        function triggerShockwave() {
-            playSfx("shock");
-            spawnShockwave(canvas.width / 2, canvas.height / 2);
-            // Parçacıkları merkezden dışa it
-            particles.forEach(p => {
-                const angle = Math.atan2(p.y - canvas.height / 2, p.x - canvas.width / 2);
-                p.dx += Math.cos(angle) * 4.5;
-                p.dy += Math.sin(angle) * 4.5;
-            });
-        }
 
         // Mod 1: İnteraktif Parçacık Ağı
         const particles = Array.from({ length: 105 }, () => ({
@@ -1872,22 +1844,6 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
                 ctx.globalAlpha = 1;
             }
 
-            // Aktif Şok Dalgalarını Çiz
-            for (let i = shockwaves.length - 1; i >= 0; i--) {
-                const sw = shockwaves[i];
-                sw.r += 14;
-                sw.alpha *= 0.94;
-                ctx.beginPath();
-                ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-                ctx.strokeStyle = "#f87171";
-                ctx.lineWidth = 2.5;
-                ctx.globalAlpha = sw.alpha;
-                ctx.stroke();
-                ctx.lineWidth = 1;
-                ctx.globalAlpha = 1;
-                if (sw.alpha < 0.02 || sw.r > sw.maxR) shockwaves.splice(i, 1);
-            }
-
             requestAnimationFrame(animateBg);
         }
         animateBg();
@@ -2022,15 +1978,12 @@ Kullanılabilir komutları görmek için 'help' yazıp Enter'a basın.
             out.textContent += "\nroot@soksunlar:~$ " + cmd + "\n";
 
             if (cmd === "help") {
-                out.textContent += "Komutlar:\n  kadro     -> 8 ekip üyesinin canlı durumunu listeler\n  aktif     -> Şu an çevrimiçi olan üyeleri gösterir\n  spotify   -> Spotify dinleyen üyeleri ve şarkıları gösterir\n  radyo     -> Canlı radyoyu başlatır/durdurur\n  duyuru    -> Son ekip duyurusunu gösterir\n  ping      -> Ağ gecikmesini ölçer\n  tema      -> Kırmızı renk tonunu değiştirir\n  arkaplan  -> Arka plan efekt modunu değiştirir\n  sok       -> Ekranda kızıl şok dalgası patlatır\n  clear     -> Ekranı temizler\n";
+                out.textContent += "Komutlar:\n  kadro     -> 8 ekip üyesinin canlı durumunu listeler\n  aktif     -> Şu an çevrimiçi olan üyeleri gösterir\n  spotify   -> Spotify dinleyen üyeleri ve şarkıları gösterir\n  radyo     -> Canlı radyoyu başlatır/durdurur\n  duyuru    -> Son ekip duyurusunu gösterir\n  ping      -> Ağ gecikmesini ölçer\n  tema      -> Kırmızı renk tonunu değiştirir\n  arkaplan  -> Arka plan efekt modunu değiştirir\n  clear     -> Ekranı temizler\n";
             } else if (cmd === "clear") {
                 out.textContent = "";
             } else if (cmd === "radyo") {
                 toggleRadio();
                 out.textContent += "Radyo durumu değiştirildi.\n";
-            } else if (cmd === "sok") {
-                triggerShockwave();
-                out.textContent += "Şok dalgası tetiklendi.\n";
             } else if (cmd === "duyuru") {
                 const top = announcements[0];
                 out.textContent += top ? `  [${top.author}]: ${top.text}\n` : "  Kayıtlı duyuru yok.\n";
